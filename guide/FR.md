@@ -1,0 +1,15 @@
+# Python et machine learning
+
+Kim Phuc Tran a conçu et enseigné ce cours à l’Université Bretagne Sud en 2017–2018. Il s’adressait à des étudiants de Licence 3, pour un volume de 24 heures de travaux dirigés. La présente édition date de décembre 2026. [Historique](../HISTORY.md)
+
+Le [diaporama en français](../slides/Diaporama_FR.pdf) accompagne les séances. Les [notes de cours en anglais](../edition/Machine_Learning_UBS.pdf) développent les calculs et contiennent les exercices corrigés. Pour commencer, exécuter le [premier exemple NumPy](../labs/00_python.py) et vérifier à la main l’erreur de prédiction sur le quatrième échantillon.
+
+| Travaux pratiques | Question à traiter |
+|---|---|
+| [Régression ridge](../labs/01_regression.py) | Des sondes corrélées donnent-elles des coefficients interprétables ? |
+| [Classification](../labs/02_classification.py) | Comment évaluer un classifieur si une classe est minoritaire ? |
+| [Forêt et réseau neuronal](../labs/03_trees_and_networks.py) | Quel modèle retenir sur les plis de validation pour reconnaître des chiffres ? |
+| [ACP et partitionnement](../labs/04_pca_clustering.py) | Les régimes simulés se retrouvent-ils dans les groupes appris ? |
+| [Projet de contrôle textile](../capstone/README.md) | Quels rouleaux inspecter si laisser passer un défaut coûte huit fois plus qu’une fausse alerte ? |
+
+Les [consignes de TP](../labs/README.md) donnent les résultats de référence. Les [instructions d’installation et le programme des séances](../README.md) sont disponibles à la racine du dépôt.

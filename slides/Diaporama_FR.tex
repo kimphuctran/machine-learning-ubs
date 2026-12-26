@@ -1,0 +1,396 @@
+% Compiler avec XeLaTeX. Les schémas sont tracés dans ce fichier.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{}
+\usepackage{booktabs,mathtools,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{encre}{HTML}{183348}
+\definecolor{menthe}{HTML}{007A72}
+\definecolor{ocre}{HTML}{AD4B18}
+\definecolor{pale}{HTML}{E8F4F2}
+\definecolor{gris}{HTML}{455767}
+\setbeamercolor{normal text}{fg=encre,bg=white}
+\setbeamercolor{frametitle}{fg=encre}
+\setbeamercolor{structure}{fg=menthe}
+\setbeamercolor{footline}{fg=gris,bg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setbeamertemplate{frametitle}{\vspace{0.20cm}\insertframetitle\par\vspace{0.11cm}{\color{menthe}\rule{1.05cm}{1.2pt}}}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{footline}{%
+  \leavevmode\begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.6ex,leftskip=.85cm,rightskip=.85cm]{footline}
+  \small\insertsectionhead\hfill\insertframenumber
+  \end{beamercolorbox}}
+\newcommand{\point}[1]{\par\medskip{\bfseries\color{menthe}#1}\par\smallskip}
+\newcommand{\question}[1]{\par\medskip{\color{ocre}\bfseries En TD}\enspace #1\par}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\tikzset{axe/.style={->,>=Stealth,draw=gris},trait/.style={thick,draw=menthe},info/.style={font=\small,text=encre,align=center},boite/.style={draw=menthe,fill=pale,rounded corners=2pt,minimum height=.7cm,inner sep=5pt,align=center}}
+\title{Python et machine learning}
+\author{Kim Phuc Tran}
+\hypersetup{pdftitle={Python et machine learning},pdfauthor={Kim Phuc Tran},pdfsubject={Licence 3, travaux dirigés, édition pédagogique 2026}}
+\begin{document}
+
+\begin{frame}[plain]
+\vfill
+{\large\color{menthe} Université Bretagne Sud \enspace / \enspace Licence 3}\par
+\vspace{0.48cm}
+{\fontsize{31}{37}\selectfont\bfseries Python et machine learning}\par
+\vspace{0.23cm}{\color{menthe}\rule{1.7cm}{1.8pt}}\par
+\vspace{0.42cm}
+{\Large Kim Phuc Tran}\par
+\vfill
+{\normalsize Conception et enseignement en 2017–2018 \enspace · \enspace 24 h de TD}\par
+\vspace{0.12cm}{\small\color{gris} Édition pédagogique 2026}\par\vspace{0.3cm}
+\end{frame}
+
+\section{Python et formulation du problème}
+\begin{frame}{Quelles mesures sont disponibles à l'instant de décider ?}
+Une usine mesure la tension du fil et la vibration du métier. Un contrôle ultérieur indique si le rouleau présente un défaut.
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}\point{À l'entrée}
+Une ligne par rouleau. Deux colonnes mesurées avant inspection. L'identifiant de lot servira à préparer les partitions.
+\column{.48\textwidth}\point{À la sortie}
+Un score de risque permet de déclencher un contrôle. L'atelier compte les contrôles inutiles et les défauts manqués.
+\end{columns}
+\question{Peut-on utiliser la durée de la retouche comme variable d'entrée ? À quel moment cette durée devient-elle observable ?}
+\end{frame}
+
+\begin{frame}[fragile]{Lire les dimensions d'un tableau NumPy}
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}
+\begin{verbatim}
+import numpy as np
+X = np.array([[2., 4.],
+              [4., 7.],
+              [6., 4.]])
+y = np.array([0, 1, 0])
+w = np.array([0.5, -0.5])
+
+print(X.shape, y.shape)
+print(X @ w)
+print(X[y == 1])
+\end{verbatim}
+\column{.42\textwidth}
+\point{Lignes et colonnes}
+\code{X.shape} donne \code{(3, 2)}. Le produit par $w$ renvoie un score par observation.
+\point{Vérification à la main}
+La première ligne donne $2(0{,}5)+4(-0{,}5)=-1$. Le masque booléen conserve la deuxième ligne.
+\end{columns}
+\question{Quelle différence de dimension observez-vous entre \code{X[:, 0]} et \code{X[:, [0]]} ?}
+\end{frame}
+
+\begin{frame}{Quelle constante prédit le mieux un délai ?}
+\point{Cinq retards observés, en heures}
+\[
+  1,\quad 2,\quad 2,\quad 3,\quad 12.
+\]
+Sous la perte quadratique, le prédicteur constant optimal est la moyenne, soit $4$ h. Sous la perte absolue, une médiane est optimale, ici $2$ h.
+\[
+ \operatorname{MAE}(2)=(1+0+0+1+10)/5=2{,}4\ \mathrm{h}.
+\]
+\question{Calculez $\operatorname{MAE}(4)$. Si une heure de retard coûte trois fois plus qu'une heure d'avance, comment modifieriez-vous la perte ?}
+\end{frame}
+
+\section{Régression et régularisation}
+\begin{frame}{Ajuster une droite à trois réglages de température}
+\begin{columns}[c,onlytextwidth]
+\column{.51\textwidth}
+\begin{tikzpicture}[x=1.38cm,y=.49cm]
+\draw[axe] (-1.42,0)--(1.47,0) node[below]{$x$};
+\draw[axe] (0,-.25)--(0,7) node[left]{$y$};
+\foreach \x in {-1,1}{\draw (\x,.10)--(\x,-.10) node[below]{\small $\x$};}
+\foreach \y in {2,4,6}{\draw (-.045,\y)--(.045,\y) node[right=1pt]{\scriptsize $\y$};}
+\draw[trait] (-1.12,.2)--(1.24,6.1);
+\foreach \x/\y/\yh in {-1/1/.5,0/2/3,1/6/5.5}{\draw[draw=ocre,very thick,densely dashed] (\x,\yh)--(\x,\y);\fill[ocre] (\x,\y) circle (2.6pt);}
+\end{tikzpicture}
+\column{.48\textwidth}
+Les écarts $x=(-1,0,1)$ sont en °C. Les temps de séchage $y=(1,2,6)$ sont en minutes.
+\[
+\hat w=\frac{\sum_i x_i(y_i-\bar y)}{\sum_i x_i^2}=\frac52,\qquad \hat b=3 .
+\]
+Les segments pointillés représentent les résidus $y_i-\hat y_i$.
+\end{columns}
+\question{Vérifiez que la somme des résidus est nulle. Que vaut leur somme de carrés ?}
+\end{frame}
+
+\begin{frame}{Ridge réduit les pentes peu contraintes par les données}
+Pour des variables centrées, on minimise sur $w$
+\[
+   \frac{1}{2n}\|y-Xw\|_2^2+\frac{\lambda}{2}\|w\|_2^2.
+\]
+Dans l'exemple précédent, prendre $\lambda=2/3$ donne
+$\hat w=5/(2+3\lambda)=1{,}25$. L'ordonnée à l'origine reste à $3$.
+\point{Dans le TP sur l'épaisseur d'un revêtement}
+Cinq sondes suivent la même grandeur. La standardisation s'apprend sur les données d'entraînement. Avec la convention de \code{Ridge}, $\alpha=n\lambda$ pour une même matrice.
+\question{Si deux sondes sont presque identiques, pourquoi leur somme de coefficients peut-elle être plus stable que chaque coefficient ?}
+\end{frame}
+
+\begin{frame}{Un pas de gradient se vérifie à la main}
+Pour l'exemple ridge à trois observations, $J'(w)=\tfrac43w-\tfrac53$. La descente part de $w_0=0$ avec un pas $\eta=1/2$.
+\[
+ w_1=w_0-\eta J'(w_0)=\tfrac56,\qquad
+ w_2=w_1-\eta J'(w_1)=\tfrac{10}{9}.
+\]
+\point{Contrôle numérique}
+Les itérés se rapprochent de $1{,}25$. Ici l'écart à la solution est multiplié par $1-\eta(4/3)=1/3$ à chaque itération.
+\question{Remplacez $\eta$ par $2$. Le facteur d'erreur change de signe. Sa valeur absolue permet-elle encore de converger ?}
+\end{frame}
+
+\section{Classification et décision}
+\begin{frame}{Transformer un score linéaire en probabilité}
+\begin{columns}[c,onlytextwidth]
+\column{.48\textwidth}
+\begin{tikzpicture}[x=.62cm,y=2.45cm]
+\draw[axe] (-4.2,0)--(4.3,0) node[below]{$s$};
+\draw[axe] (0,-.06)--(0,1.15) node[left]{$p$};
+\draw[gray,dashed] (-4,.5)--(4,.5);
+\draw[trait,domain=-4:4,samples=60] plot (\x,{1/(1+exp(-\x))});
+\node[info,anchor=east] at (0,1){1};
+\node[info,anchor=east] at (-3.4,.53){0,5};
+\end{tikzpicture}
+\column{.48\textwidth}
+\[
+ s=b+x^\top w,\quad \hat p=\frac{1}{1+e^{-s}}.
+\]
+À $s=0$, les deux classes ont chacune une probabilité estimée de $0{,}5$. À $s=\log 3$, les cotes sont $3:1$ et $\hat p=0{,}75$.
+\end{columns}
+\question{Un bon classement des rouleaux par risque suffit-il pour interpréter un score de 0,75 comme une fréquence de défaut ? Proposez un contrôle empirique.}
+\end{frame}
+
+\begin{frame}{Le coût d'une erreur détermine le seuil de contrôle}
+On paie une unité pour un contrôle sur un rouleau sain et huit pour un défaut manqué. Les deux décisions correctes ont un coût nul. Pour une probabilité de défaut $p$ bien calibrée,
+\[
+   C(\text{contrôler}\mid x)=1-p,\qquad
+   C(\text{laisser passer}\mid x)=8p.
+\]
+Contrôler minimise le coût conditionnel dès que $p\geq 1/9$ (égalité des coûts au seuil).
+\question{Pour $p=0{,}15$, calculez le coût espéré de chaque décision. Si les deux erreurs coûtaient une unité, quelle décision prendriez-vous ?}
+\end{frame}
+
+\section{Validation et mesures}
+\begin{frame}{Séparer les lots avant de choisir le modèle}
+\begin{tikzpicture}[x=.176cm,y=1cm]
+\fill[menthe!80!black] (0,0) rectangle (36,.63);
+\fill[ocre!80!black] (36,0) rectangle (48,.63);
+\fill[encre] (48,0) rectangle (60,.63);
+\node[white] at (18,.315) {Ajustement};
+\node[white,font=\small] at (42,.315) {Validation};
+\node[white] at (54,.315) {Test};
+\foreach \p/\t in {0/0,36/36,48/48,60/60}{\draw[gris] (\p,-.04)--(\p,-.11) node[below]{\small \t};}
+\node[anchor=west,font=\small] at (61,.315){lots};
+\end{tikzpicture}
+\point{Une nouvelle période de production}
+Les 36 premiers lots servent à ajuster le modèle. Les 12 suivants permettent de fixer le seuil. Les 12 derniers restent réservés au bilan.
+\question{Si chaque lot contient 30 rouleaux, combien d'observations figurent dans chaque partie ? Quel risque introduirait un mélange aléatoire des rouleaux d'un même lot ?}
+\end{frame}
+
+\begin{frame}[fragile]{Ajuster la transformation à l'intérieur de chaque pli}
+\begin{verbatim}
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import GridSearchCV
+model = make_pipeline(StandardScaler(), Ridge())
+search = GridSearchCV(model, {"ridge__alpha": [1, 10, 100]},
+                      cv=5, scoring="neg_root_mean_squared_error")
+search.fit(X_train, y_train)
+prediction = search.predict(X_test)
+\end{verbatim}
+Dans cet exemple de régression à lignes indépendantes, le pipeline réestime moyenne, écart type et coefficients dans chaque pli. Pour des lots successifs, remplacer \code{cv=5} par un découpage adapté.
+\end{frame}
+
+\begin{frame}{Une exactitude de 74 \% peut cacher un rappel nul}
+Dans le TP de classification, le test comporte 125 observations de classe 0 et 45 de classe 1. Prédire systématiquement 0 donne $125/170=73{,}5\,\%$ d'exactitude.
+\begin{columns}[c,onlytextwidth]
+\column{.47\textwidth}
+\centering
+\begin{tabular}{lrr}\toprule
+$k$-NN & Prédit 0 & Prédit 1\\\midrule
+Réel 0 & 121 & 4\\
+Réel 1 & 6 & 39\\\bottomrule
+\end{tabular}
+\column{.50\textwidth}
+Les rappels par classe sont $121/125=0{,}968$ et $39/45=0{,}867$. Leur moyenne donne une exactitude équilibrée de $0{,}917$.
+\end{columns}
+\question{Calculez la précision de la classe 1. Expliquez au responsable d'atelier la différence entre précision et rappel.}
+\end{frame}
+
+\section{Voisinage et noyaux}
+\begin{frame}{Un changement d'unité peut changer le voisin le plus proche}
+\begin{columns}[c,onlytextwidth]
+\column{.48\textwidth}
+\centering
+\begin{tabular}{lrr}\toprule
+Moteur & Régime (tr/min) & Vibration\\\midrule
+Requête & 1500 & 4\\
+A & 1510 & 8\\
+B & 1550 & 4\\\bottomrule\end{tabular}
+\column{.48\textwidth}
+La distance euclidienne brute vaut $\sqrt{10^2+4^2}\simeq 10{,}77$ pour A et $50$ pour B.
+\end{columns}
+\point{Après mise à l'échelle}
+Diviser les écarts de régime par 100 et ceux de vibration par 1 donne $d_A\simeq4{,}00$ et $d_B=0{,}50$. La décision à un voisin s'inverse si les deux moteurs portent des étiquettes opposées.
+\question{Dans le TP des deux arcs, pourquoi faut-il fixer la mise à l'échelle avant de comparer plusieurs valeurs de $k$ ?}
+\end{frame}
+
+\begin{frame}{Un noyau gaussien définit la portée d'un exemple}
+\[
+ K(x,x')=\exp(-\gamma\lVert x-x'\rVert^2),\qquad
+ f(x)=\sum_{i\in S}\alpha_i y_i K(x_i,x)+b .
+\]
+Les points de $S$ sont les vecteurs supports. Le signe de $f(x)$ donne la classe pour des étiquettes $-1$ et $+1$.
+\point{Deux observations distantes de 2}
+Pour $\gamma=1/4$, leur similarité vaut $e^{-1}\simeq0{,}37$. Pour $\gamma=1$, elle tombe à $e^{-4}\simeq0{,}018$.
+\question{Quelle valeur de $\gamma$ rend l'influence plus locale ? Pourquoi faut-il choisir conjointement $\gamma$ et la pénalité $C$ par validation ?}
+\end{frame}
+
+\section{Arbres et ensembles}
+\begin{frame}{Une coupure doit réduire l'impureté pondérée}
+\begin{columns}[c,onlytextwidth]
+\column{.47\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[boite] (r) at (2.3,2) {10 pièces\\4 défauts};
+\node[boite] (a) at (.9,0) {6 pièces\\1 défaut};
+\node[boite] (b) at (3.8,0) {4 pièces\\3 défauts};
+\draw[axe] (r)--(a) node[midway,left]{\scriptsize $x\le t$};
+\draw[axe] (r)--(b) node[midway,right]{\scriptsize $x>t$};
+\end{tikzpicture}
+\column{.50\textwidth}
+Pour deux classes, $G(p)=2p(1-p)$. La racine a une impureté de $0{,}48$.
+\[
+ G_{\rm fils}=\tfrac6{10}\tfrac{10}{36}
+ +\tfrac4{10}\tfrac6{16}\simeq0{,}317 .
+\]
+Le gain est d'environ $0{,}163$.
+\end{columns}
+\question{Quel serait le gain si les deux branches avaient chacune 40\,\% de défauts ?}
+\end{frame}
+
+\begin{frame}{Pourquoi une forêt peut-elle stabiliser ses prédictions ?}
+À un point $x$, supposons que $B$ arbres donnent des scores de même variance $\sigma^2$ et de corrélation commune $\rho$. Leur moyenne a pour variance
+\[
+  \sigma^2\!\left[\rho+\frac{1-\rho}{B}\right].
+\]
+Avec $\rho=0{,}2$ et $B=100$, le facteur vaut $0{,}208$. Le sous-échantillonnage des variables aux nœuds peut réduire la corrélation.
+\point{Et le boosting ?}
+Il ajoute des arbres successifs qui corrigent la prédiction courante. Profondeur, nombre d'arbres et taux d'apprentissage se règlent ensemble.
+\question{Si tous les arbres donnaient exactement le même score, que gagnerait-on à en moyenner cent ?}
+\end{frame}
+
+\section{ACP et classification non supervisée}
+\begin{frame}{L'ACP distingue mouvement commun et désaccord des sondes}
+\begin{columns}[c,onlytextwidth]
+\column{.43\textwidth}
+\begin{tikzpicture}[x=.68cm,y=.68cm]
+\draw[axe] (-2.4,0)--(2.6,0) node[right]{$x_1$};
+\draw[axe] (0,-2.25)--(0,2.4) node[above]{$x_2$};
+\foreach \x/\y in {-1.9/-1.35,-1.7/-1.9,-1.25/-1.55,-1.15/-.7,-.6/-.9,-.35/-.15,.05/.38,.3/-.1,.5/.75,.86/.69,1.21/1.49,1.45/1.15,1.79/1.55,1.83/2.0}{\fill[ocre] (\x,\y) circle(2pt);}
+\draw[trait,-{Stealth}] (-2.1,-2.1)--(2,2);
+\end{tikzpicture}
+\column{.54\textwidth}
+Pour deux signaux standardisés de corrélation $0{,}8$, la matrice de covariance a pour valeurs propres $1{,}8$ et $0{,}2$.
+\[
+    z_1=(x_1+x_2)/\sqrt2,\qquad
+    z_2=(x_1-x_2)/\sqrt2.
+\]
+La première direction capte 90\,\% de la variance. Le dessin illustre cette direction.
+\end{columns}
+\question{Un défaut qui décale une seule sonde peut-il apparaître dans la composante de faible variance ?}
+\end{frame}
+
+\begin{frame}{Les centres de k-means représentent des groupes de points}
+Sur une dimension, on observe $0,1,6,9$. Avec des centres initiaux $0$ et $6$, affecter chaque point à son centre le plus proche donne $\{0,1\}$ et $\{6,9\}$.
+\[
+ c_1=(0+1)/2=0{,}5,\qquad c_2=(6+9)/2=7{,}5 .
+\]
+À l'étape suivante, les affectations restent fixes. La somme des carrés intra-groupes vaut $0{,}5+4{,}5=5$.
+\point{Dans le TP sur les régimes de fonctionnement}
+La silhouette d'entraînement sélectionne trois groupes. L'indice de Rand ajusté compare ensuite les groupes aux étiquettes synthétiques réservées.
+\question{Pourquoi comparer les numéros de groupes directement aux numéros de classes peut-il faire croire qu'un regroupement parfait est faux ?}
+\end{frame}
+
+\section{Réseaux de neurones}
+\begin{frame}{Une couche cachée change la forme de la frontière}
+\[
+    z=w^\top x+b,\quad h=\max(0,z),\quad a=vh+c,\quad \hat p=\sigma(a).
+\]
+Prenons $x=(1,2)$, $w=(0{,}4,-0{,}1)$, $b=0{,}3$, $v=-0{,}8$ et $c=0{,}4$.
+\begin{center}
+\begin{tikzpicture}[node distance=.58cm]
+\node[boite] (x) {Entrée\\$(1,2)$};
+\node[boite,right=of x] (z) {Somme\\$z=0{,}5$};
+\node[boite,right=of z] (h) {ReLU\\$h=0{,}5$};
+\node[boite,right=of h] (a) {Logit\\$a=0$};
+\node[boite,right=of a] (p) {Sortie\\$\hat p=0{,}5$};
+\foreach \s/\t in {x/z,z/h,h/a,a/p}{\draw[axe] (\s)--(\t);}
+\end{tikzpicture}
+\end{center}
+\question{Si chaque activation cachée était l'identité, comment montrer que le logit serait encore une fonction affine de l'entrée ?}
+\end{frame}
+
+\begin{frame}{Rétropropager l'erreur d'une observation}
+Pour l'exemple précédent, le défaut est confirmé ($y=1$). Avec l'entropie croisée binaire, le gradient du logit vaut $\delta_a=\hat p-y=-0{,}5$.
+\[
+ \frac{\partial \ell}{\partial v}=\delta_a h=-0{,}25,\quad
+ \delta_z=\delta_a v\,\mathbf{1}_{z>0}=0{,}4,\quad
+ \frac{\partial \ell}{\partial w}=\delta_z x=(0{,}4,\ 0{,}8).
+\]
+\point{Une mise à jour simultanée}
+Avec $\eta=0{,}1$, $w$ devient $(0{,}36,-0{,}18)$ et $v$ devient $-0{,}775$. On calcule les gradients de tous les paramètres avec les poids du même passage avant.
+\question{Trouvez les nouvelles valeurs de $b$ et $c$, puis recalculez $\hat p$. A-t-elle évolué dans le sens attendu ?}
+\end{frame}
+
+\begin{frame}{Comparer une forêt et un réseau sur les mêmes images}
+Dans le troisième TP, trois plis d'entraînement comparent quatre configurations sur les chiffres manuscrits de scikit-learn.
+\begin{center}\small
+\begin{tabular}{llr}\toprule
+Famille & Configuration & Macro-F1 en validation\\\midrule
+Forêt & profondeur maximale 6 & 0,945\\
+Forêt & profondeur libre & \textbf{0,974}\\
+Réseau & couche cachée de 24 unités & 0,938\\
+Réseau & couche cachée de 64 unités & 0,949\\\bottomrule
+\end{tabular}
+\end{center}
+La forêt retenue obtient 0,978 sur 450 images de test. Chaque chiffre a le même poids dans la moyenne des dix F1.
+\question{De quelle information supplémentaire auriez-vous besoin pour mesurer les performances sur des scripteurs jamais vus ?}
+\end{frame}
+
+\section{Étude de synthèse · inspection textile}
+\begin{frame}{Un seuil de 0,17 déclenche 192 inspections sur 360}
+Le programme \code{capstone/inspection.py} simule 60 lots successifs. Le seuil empirique minimise le coût sur les lots de validation. Sur les 12 derniers lots, on observe 80 rouleaux défectueux.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+État réel & Contrôle & Passage libre & Total\\\midrule
+Défectueux & 66 & 14 & 80\\
+Sain & 126 & 154 & 280\\\midrule
+Total & 192 & 168 & 360\\\bottomrule
+\end{tabular}
+\end{center}
+\question{Quel pourcentage des défauts le contrôle détecte-t-il ? Quelle proportion des contrôles porte sur un rouleau défectueux ?}
+\end{frame}
+
+\begin{frame}{Quel gain obtient-on avec le seuil choisi en validation ?}
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Politique & Faux positifs & Faux négatifs & Coût / rouleau\\\midrule
+Tout laisser passer & 0 & 80 & 1,778\\
+Tout contrôler & 280 & 0 & 0,778\\
+Seuil de coût $1/9$ & 175 & 5 & 0,597\\
+Seuil validé de 0,17 & 126 & 14 & 0,661\\\bottomrule
+\end{tabular}
+\end{center}
+Au seuil de 0,17, le coût total vaut $126+8\times14=238$. Passer à $1/9$ évite neuf défauts manqués au prix de 49 fausses alertes supplémentaires. Le gain sur ces lots vaut 23 unités.
+\question{Le responsable peut contrôler au plus 150 rouleaux. La politique validée est-elle réalisable ? Proposez une nouvelle règle et indiquez où la régler.}
+\end{frame}
+
+\begin{frame}{Défendre le résultat devant un responsable d'atelier}
+\point{Le protocole}
+Donner l'unité d'observation, l'instant de décision, les mesures disponibles, le partage chronologique et le coût des erreurs.
+\point{Le résultat}
+Reproduire la matrice de confusion, comparer les politiques sur la même période et traduire le seuil retenu en nombre de contrôles.
+\point{La limite}
+Les observations sont synthétiques. Expliquer comment un changement de prévalence, de capacité de contrôle ou de coût justifierait une nouvelle validation.
+\question{Présentez en deux minutes une décision appuyée par les chiffres. Quelle mesure demanderiez-vous à l'atelier avant un essai sur données réelles ?}
+\end{frame}
+\end{document}
