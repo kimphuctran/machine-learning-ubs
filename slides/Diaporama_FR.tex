@@ -24,6 +24,8 @@
 \newcommand{\point}[1]{\par\medskip{\bfseries\color{menthe}#1}\par\smallskip}
 \newcommand{\question}[1]{\par\medskip{\color{ocre}\bfseries En TD}\enspace #1\par}
 \newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\lectureSource}[2]{\href{#1}{\textcolor{menthe}{\underline{#2}}}}
+\newcommand{\referenceslide}[1]{\par\medskip{\scriptsize\color{gris}#1}\par}
 \newcommand{\vct}[1]{\boldsymbol{#1}}
 \tikzset{axe/.style={->,>=Stealth,draw=gris},trait/.style={thick,draw=menthe},info/.style={font=\small,text=encre,align=center},boite/.style={draw=menthe,fill=pale,rounded corners=2pt,minimum height=.7cm,inner sep=5pt,align=center}}
 \title{Python et machine learning}
@@ -42,6 +44,26 @@
 \vfill
 {\normalsize Conception et enseignement en 2017–2018 \enspace · \enspace 24 h de TD}\par
 \vspace{0.12cm}{\small\color{gris} Édition pédagogique 2026}\par\vspace{0.3cm}
+\end{frame}
+
+\section{Origines industrielles du cours}
+\begin{frame}{Avant 2018, quelle grandeur industrielle surveiller ?}
+\point{2009–2011 · Automatique et productique}
+La formation d'ingénieur puis le DEA de Kim Phuc Tran à Da Nang associent automatique et production. Son enseignement au Vietnam réunit commande, automates programmables, probabilités et statistiques.
+\point{2016 · Les mesures d'un atelier entrent dans le modèle}
+À Nantes, sa thèse étudie les ratios et les compositions en production. Avec P. Castagliola et G. Celano, il examine l'effet des erreurs de mesure sur une carte de contrôle de ratio, avec un cas réel en recyclage de batteries.
+\referenceslide{\lectureSource{https://archive.bu.univ-nantes.fr/pollux/fichiers/download/f99d4bb6-59a8-4858-bf0b-19cd1a2001a4}{Thèse de Nantes, 2016}
+\quad \lectureSource{https://doi.org/10.1080/00207543.2016.1198507}{Article de juin 2016}
+\quad \lectureSource{https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf}{HDR de Lille, pp. 16–17}}
+\end{frame}
+
+\begin{frame}{De la signature vibratoire à l'enseignement à l'UBS}
+\point{Décembre 2016 – novembre 2017 · Grenoble}
+Au GIPSA-lab et à Grenoble INP, Kim Phuc Tran travaille sur la surveillance spectrale et la classification statistique pour détecter et identifier des défaillances d'éoliennes terrestres.
+\point{Décembre 2017 – août 2018 · Vannes}
+Au LMBA et à l'Université Bretagne Sud, son projet porte sur l'apprentissage et la vision pour l'usine intelligente. Il enseigne \emph{Python et machine learning} en Licence 3, pour 24 heures de TD.
+\referenceslide{\lectureSource{https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf}{Rapport d'activités, HDR de Lille, pp. 16–17}
+\quad \lectureSource{https://github.com/kimphuctran/machine-learning-ubs/blob/master/HISTORY.md}{Historique de l'enseignement et de l'édition}}
 \end{frame}
 
 \section{Python et formulation du problème}
@@ -216,6 +238,70 @@ Les rappels par classe sont $121/125=0{,}968$ et $39/45=0{,}867$. Leur moyenne d
 \question{Calculez la précision de la classe 1. Expliquez au responsable d'atelier la différence entre précision et rappel.}
 \end{frame}
 
+\section{Surveillance industrielle}
+\begin{frame}{Deux débitmètres bruités rendent le ratio plus variable}
+Dans ce TD synthétique, la recette cible vaut $A/B=2$. Sur l'échelle logarithmique, la variation physique est $U_t$ et les erreurs des sondes sont $e_{A,t}$ et $e_{B,t}$. La mesure centrée est
+\[
+D_t=\log(A_t^*/B_t^*)-\log 2=U_t+e_{A,t}-e_{B,t}.
+\]
+Sous indépendance, avec $\sigma_U=0{,}012$ et $s_A=s_B=0{,}006$,
+\[
+  \operatorname{Var}(D_t)=0{,}012^2+2(0{,}006)^2=0{,}000216.
+\]
+\question{Les sondes expliquent un tiers de la variance mesurée. Si elles partagent exactement le même gain multiplicatif, que devient cette erreur dans le ratio ?}
+\referenceslide{\lectureSource{https://doi.org/10.1080/00207543.2016.1198507}{Étude industrielle de 2016}
+\quad \lectureSource{https://github.com/kimphuctran/machine-learning-ubs/blob/master/labs/05_process_monitoring.py}{Simulation pédagogique, modèle log-ratio de 2026}}
+\end{frame}
+
+\begin{frame}{Sur 250 lots stables, quelle fréquence de fausses alertes ?}
+Une carte CUSUM additionne les écarts standardisés avec une remise à zéro.
+\[
+ Z_t=D_t/s,\quad C_t=\max(0,C_{t-1}+Z_t-0{,}5),\quad C_0=0.
+\]
+Une alerte se déclenche dès que $C_t\ge5$. Sur 6\,000 trajectoires synthétiques indépendantes :
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Écart type $s$ retenu & Alerte avant ou au lot 250 & Sans alerte à 250\\\midrule
+Procédé et sondes, $s=0{,}014697$ & 24,0\,\% & 4\,560\\
+Procédé seul, $s=0{,}012$ & 72,7\,\% & 1\,639\\\bottomrule
+\end{tabular}
+\end{center}
+Les trajectoires encore sans alerte sont censurées au lot 250. Leur délai complet reste inconnu.
+\referenceslide{\lectureSource{https://github.com/kimphuctran/machine-learning-ubs/blob/master/labs/05_process_monitoring.py}{Reproduire le TD sur la calibration des alarmes}}
+\end{frame}
+
+\begin{frame}{Une signature mécanique se déplace avec la vitesse}
+Dans le TD simulé, la composante anormale effectue $3{,}2$ cycles par tour. La fréquence en hertz vaut $3{,}2 f_{\rm arbre}$. Elle passe de 32 à 41,6 Hz lorsque l'arbre passe de 10 à 13 tours par seconde.
+\begin{center}
+\begin{tikzpicture}[x=.42cm,y=1cm]
+\fill[ocre!18] (30.75,0) rectangle (33.25,.78);
+\draw[axe] (27,0)--(46,0) node[right]{Hz};
+\draw[ocre,thick] (32,0)--(32,.65);
+\draw[menthe,thick] (41.6,0)--(41.6,.65);
+\node[anchor=south,ocre,font=\small] at (32,.83){32 Hz à 10 tr/s};
+\node[anchor=south,menthe,font=\small] at (41.6,.83){41,6 Hz à 13 tr/s};
+\foreach \n in {28,32,36,40,44}{\draw (\n,0)--(\n,-.08) node[below,font=\scriptsize]{\n};}
+\end{tikzpicture}
+\end{center}
+La bande fixe reste centrée sur 32 Hz. La bande d'ordre se recentre sur la vitesse mesurée ; toutes deux ont une demi-largeur de 1,25 Hz.
+\referenceslide{\lectureSource{https://github.com/kimphuctran/machine-learning-ubs/blob/master/labs/07_vibration_orders.py}{Générateur de signaux synthétiques et calcul de la puissance spectrale}}
+\end{frame}
+
+\begin{frame}{À vitesse élevée, il faut compter détections et fausses alertes}
+Les seuils sont appris près de 10 tr/s sur des fenêtres saines. Douze autres machines simulées sont évaluées à deux régimes. Chaque ligne compte 96 fenêtres anormales et 96 fenêtres saines.
+\begin{center}\small
+\begin{tabular}{llrr}\toprule
+Régime & Indicateur spectral & Anormales détectées & Fausses alertes\\\midrule
+Proche de 10 tr/s & Bande fixe & 96/96 & 5/96\\
+Proche de 10 tr/s & Bande d'ordre & 96/96 & 6/96\\
+12 à 13,5 tr/s & Bande fixe & 0/96 & 0/96\\
+12 à 13,5 tr/s & Bande d'ordre & 96/96 & 6/96\\\bottomrule
+\end{tabular}
+\end{center}
+\question{Des fenêtres d'une même machine sont corrélées. Quelle unité choisir pour vérifier que l'indicateur se transporte à d'autres machines ?}
+\referenceslide{\lectureSource{https://github.com/kimphuctran/machine-learning-ubs/blob/master/labs/07_vibration_orders.py}{Reproduire la comparaison spectrale, données simulées}}
+\end{frame}
+
 \section{Voisinage et noyaux}
 \begin{frame}{Un changement d'unité peut changer le voisin le plus proche}
 \begin{columns}[c,onlytextwidth]
@@ -356,6 +442,20 @@ La forêt retenue obtient 0,978 sur 450 images de test. Chaque chiffre a le mêm
 \question{De quelle information supplémentaire auriez-vous besoin pour mesurer les performances sur des scripteurs jamais vus ?}
 \end{frame}
 
+\section{HCLM · effets observables des mises à jour}
+\begin{frame}{Quels changements du modèle atteignent la décision ?}
+Dans cet exemple de l'édition 2026, le modèle encode $(ax,bu)$, puis calcule le score $f(x,u)=ax$. Supposons $\operatorname{Var}(u)=1$.
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}\point{Modifier $b$ de 1 à 0,5}
+La variance de $bu$ passe de 1 à 0,25. Le score reste $ax$ pour chaque entrée. Les décisions issues d'un seuil fixe restent identiques.
+\column{.48\textwidth}\point{Modifier $a$ de 0,2}
+Le score change de $0{,}2x$. Des observations de contrôle où $x=0$ ne révèlent rien ; pour $x=3$, la variation vaut $0{,}6$.
+\end{columns}
+\question{Quelles entrées de contrôle inclure pour révéler un effet sur une recette rare ? Quel seuil transforme cet effet en décision ?}
+\referenceslide{\lectureSource{https://arxiv.org/abs/2605.22940v4}{Tran, Human-Centered Learning Mechanics, prépublication 2026}
+\quad \lectureSource{https://kimphuctran.github.io/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE/}{Laboratoire HCLM}}
+\end{frame}
+
 \section{Étude de synthèse · inspection textile}
 \begin{frame}{Un seuil de 0,17 déclenche 192 inspections sur 360}
 Le programme \code{capstone/inspection.py} simule 60 lots successifs. Le seuil empirique minimise le coût sur les lots de validation. Sur les 12 derniers lots, on observe 80 rouleaux défectueux.
@@ -382,6 +482,41 @@ Seuil validé de 0,17 & 126 & 14 & 0,661\\\bottomrule
 \end{center}
 Au seuil de 0,17, le coût total vaut $126+8\times14=238$. Passer à $1/9$ évite neuf défauts manqués au prix de 49 fausses alertes supplémentaires. Le gain sur ces lots vaut 23 unités.
 \question{Le responsable peut contrôler au plus 150 rouleaux. La politique validée est-elle réalisable ? Proposez une nouvelle règle et indiquez où la régler.}
+\end{frame}
+
+\begin{frame}{Le coût moyen baisse et 49 décisions correctes sont perdues}
+Les seuils $0{,}17$ et $1/9$ sont figés avant la lecture des étiquettes des 12 derniers lots. Comptons les deux décisions sur chacun des mêmes 360 rouleaux synthétiques.
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+& Candidat correct & Candidat erroné\\\midrule
+Référence correcte & 171 & 49\\
+Référence erronée & 9 & 131\\\bottomrule
+\end{tabular}
+\end{center}
+Le candidat corrige 9 défauts manqués et déclenche 49 contrôles superflus. Le coût par rouleau passe de $0{,}661$ à $0{,}597$. La perte de décisions correctes vaut $49/360$ sur tous les rouleaux, et $49/220$ parmi les réussites initiales.
+\referenceslide{\lectureSource{https://github.com/kimphuctran/machine-learning-ubs/blob/master/labs/06_policy_audit.py}{Audit apparié des politiques de contrôle}}
+\end{frame}
+
+\begin{frame}{Douze lots suffisent-ils pour autoriser le nouveau seuil ?}
+Pour chaque lot $j$, $H_j$ est la fraction des 30 rouleaux dont la décision correcte serait perdue. Si les 12 lots sont indépendants, une borne supérieure unilatérale à 95\,\% de la moyenne de leurs espérances est
+\[
+ U=\min\!\left(1,\overline H+\sqrt{\frac{\log 20}{2\times12}}\right)=0{,}489,
+ \qquad \overline H=49/360=0{,}136 .
+\]
+\point{Décision du TD : conserver la politique en place}
+La règle demande un coût inférieur, $U\le0{,}15$ et l'accord du responsable. Même avec son accord, la borne dépasse la tolérance. Un nouvel audit requiert des lots encore inobservés.
+\referenceslide{\lectureSource{https://doi.org/10.1080/01621459.1963.10500830}{Inégalité de Hoeffding}
+\quad \lectureSource{https://github.com/kimphuctran/machine-learning-ubs/blob/master/labs/06_policy_audit.py}{Calcul par lot}
+\quad \lectureSource{https://arxiv.org/abs/2605.22940v4}{Cadre HCLM, 2026}}
+\end{frame}
+
+\begin{frame}{Quelles procédures de référence faut-il protéger ?}
+\point{TEX-KNOW · Reconstituer une catégorie de grammage}
+Sur 4\,300 fiches textiles d'août, le candidat conserve 403 erreurs. Selon la procédure prise pour référence, 40 ou 209 décisions auparavant correctes sont perdues. Une tolérance de 86 fiches conduit à deux verdicts différents.
+\point{MIPST-KNOW · Choisir les examens successifs}
+Quand plusieurs procédures sont déjà en service, il faut préciser les décisions à préserver pour chacune et le budget de tests sur chaque parcours. Les seuls taux d'erreur globaux ne donnent pas les recouvrements entre leurs réussites.
+\referenceslide{\lectureSource{https://github.com/kimphuctran/TEX-KNOW/blob/e865a6336c6fdd3ba6022fd51e1f57bad38ad3b0/study/results/reference_strata.csv}{TEX-KNOW, résultats appariés}
+\quad \lectureSource{https://github.com/kimphuctran/MIPST-KNOW/tree/4ff446ef853c758c5053aa2ec01a5472c4a4edce}{MIPST-KNOW, projet et réplication}}
 \end{frame}
 
 \begin{frame}{Défendre le résultat devant un responsable d'atelier}

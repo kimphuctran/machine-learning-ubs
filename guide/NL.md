@@ -15,3 +15,7 @@ Begin met de [inleiding tot Python](../lectures/00-python.md). Bereken de voorsp
 | [Project textielinspectie](../capstone/README.md) | Welke rollen moet je inspecteren als een gemist defect acht keer zoveel kost als een vals alarm? |
 
 De [installatie-instructies en lesindeling](../README.md) staan op de startpagina. De [practicumhandleiding](../labs/README.md) geeft opdrachten en referentie-uitkomsten.
+
+## Van monitoring van industriële processen naar beslissingen
+
+Het onderzoek naar meetfouten in kwaliteitsverhoudingen uit 2016 en het windturbineproject in Grenoble in 2016–2017 geven twee concrete vragen: kan een sensorfout op een procesverandering lijken, en waar verschijnt een trillingscomponent als het toerental verandert? De editie van 2026 onderzoekt beide vragen op gesimuleerde gegevens. De HCLM-opdracht laat zien welke eerder juiste inspectiebeslissingen bij een beleidswijziging verloren gaan en welk bewijs nodig is om die wijziging goed te keuren. [Procesmonitoring](../lectures/09-industrial-monitoring.md) · [Trillingscasus](../cases/vibration.md) · [Beslissingsaudit](../lectures/10-governed-updates.md)

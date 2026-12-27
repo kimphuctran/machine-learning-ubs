@@ -6,8 +6,14 @@ Kim Phuc Tran’s teaching appointment at UBS ran from December 2017 to August 2
 
 | Period | Activity |
 |---|---|
-| 2017–2018 | Kim Phuc Tran prepared the course and taught *Python et machine learning* at Université Bretagne Sud, Licence 3, 24 h TD. |
-| December 2026 | Editorial preparation and public GitHub publication of this teaching edition, with English lecture notes, a French classroom slide deck, Python practicals, worked exercises and a synthetic textile-inspection case. |
+| 2009 onwards | Teaching in Vietnam in engineering mathematics, probability and statistics, feedback control and industrial programmable controllers. These are the measurement and control foundations of the later industrial AI work. [Lille HDR, §§1.1–1.2](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=21) |
+| 2014–2016 | Doctoral work at Nantes on monitoring mixture processes, defended 29 September 2016. Investigations included instrument errors in ratio charts and a real battery-recycling case. [2016 article with P. Castagliola and G. Celano](https://doi.org/10.1080/00207543.2016.1198507) |
+| 2016 | P. H. Tran and K. P. Tran examined two one-sided CUSUM schemes for monitoring the squared coefficient of variation and characterised their run lengths. [Article](https://doi.org/10.1002/asmb.2213) |
+| December 2016–November 2017 | GIPSA-lab/Grenoble INP research on automatic spectral monitoring, machine learning and statistical classification for the detection and identification of faults in onshore wind turbines. [Research record, §1.1.3](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=21) |
+| 2017 | Tran published work on manufacturing run-rule median charts and coauthored research on one-class SVM anomaly detection in wireless sensor networks. [Median charts](https://doi.org/10.1002/qre.2201) · [ATC paper](https://doi.org/10.1109/ATC.2017.8167642) |
+| December 2017–August 2018 | At LMBA/UBS in Vannes, a smart-factory project involved machine learning, computer vision and industrial partners. At UBS, Kim Phuc Tran developed and taught *Python et machine learning*, Licence 3, 24 h TD. [Research and teaching record](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22) |
+| 2021–2022 | Springer published *Control Charts and Machine Learning for Anomaly Detection in Manufacturing*, edited by Kim Phuc Tran. The eBook first appeared in August 2021 and the edition bears a 2022 copyright. [Publisher](https://doi.org/10.1007/978-3-030-83819-5) |
+| December 2026 | Editorial expansion and public release of these materials. New synthetic investigations connect process monitoring, vibration and inspection decisions to the HCLM preprint, TEX-KNOW and MIPST-KNOW. [HCLM v4](https://arxiv.org/abs/2605.22940v4) · [Course perspective](edition/perspective.md) |
 
 The historical entry records the course title, instructor, institution, level, hours and teaching period. The session plan, worked examples, slides, source code and software versions in this repository belong to the 2026 edition.
 

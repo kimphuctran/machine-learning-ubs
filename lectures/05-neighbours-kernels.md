@@ -59,6 +59,12 @@ Start with a scaling rule, a simple linear classifier and a validation split tha
 
 An SVM score describes a side of the fitted boundary and a degree of separation. If a repair decision needs a probability, fit and evaluate a calibration map using predictions from data held out of model fitting.
 
+## A one-class problem from wireless sensor networks
+
+A wireless sensor network can collect a long baseline while confirmed faults remain rare. A one-class SVM estimates a region of support for baseline feature vectors. With a Gaussian kernel a common decision function has the form $f(x)=\sum_i \alpha_i K(x_i,x)-\rho$. A negative value places the observation outside the learned region. That observation may be faulty, or it may represent normal operation at a temperature missing from the training set. In a 2017 paper, Tran and colleagues investigated data-driven hyperparameter selection for this situation using neighbourhood information. [ATC 2017](https://doi.org/10.1109/ATC.2017.8167642)
+
+A useful classroom check is to withhold one normal operating regime, measure how often it is flagged and then inspect the observations nearest the boundary. For example, 12 flags in 80 independently labelled healthy windows give an observed window-level false-alarm fraction of 15%. That fraction supplies no estimate of fault recall. Estimate recall on independently confirmed faults and track whether successive windows came from the same device. The device identifier, regime and denominator belong beside the score.
+
 ## Exercises
 
 1. A fifth standardised record has Euclidean distance 2 from the query. Calculate its RBF similarity for $\gamma=0.25$ and $\gamma=1$. Which kernel is more local?

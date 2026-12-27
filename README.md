@@ -6,7 +6,21 @@ Kim Phuc Tran developed and taught this course in **2017–2018**. This **Decemb
 
 Kim Phuc Tran’s teaching appointment at UBS ran from December 2017 to August 2018. These tutorials formed part of the teaching he had developed since 2009, beginning with engineering mathematics and automatic control in Vietnam. He joined ENSAIT in September 2018. [Teaching record, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
 
-[English coursebook (PDF)](edition/Machine_Learning_UBS.pdf) · [Diaporama en français (PDF)](slides/Diaporama_FR.pdf) · [Python practicals](labs/README.md) · [Français](guide/FR.md) · [Nederlands](guide/NL.md) · [Tiếng Việt](guide/VI.md)
+[Teaching website](https://sites.google.com/view/kim-phuc-tran/home#h.rjfznvlrya9m_l) · [English coursebook (PDF)](edition/Machine_Learning_UBS.pdf) · [Diaporama en français (PDF)](slides/Diaporama_FR.pdf) · [Python practicals](labs/README.md) · [Français](guide/FR.md) · [Nederlands](guide/NL.md) · [Tiếng Việt](guide/VI.md)
+
+## Industrial AI before 2018
+
+Two published results and a research appointment anchor the course. In 2016, Tran and colleagues examined how measurement error affects a quality-ratio chart, including a battery-recycling application. From December 2016 to November 2017 at GIPSA-lab/Grenoble INP, he worked on spectral monitoring and statistical classification for wind-turbine fault detection. A 2017 paper on one-class SVMs in wireless sensor networks addressed anomaly detection when fault labels are scarce. At UBS, the Python tutorials coincided with a smart-factory machine-learning and computer-vision project. [Research and teaching record](HISTORY.md) · [Ratio monitoring](https://doi.org/10.1080/00207543.2016.1198507) · [Sensor-network paper](https://doi.org/10.1109/ATC.2017.8167642)
+
+The expanded edition follows the engineering question through measurement, detection and authority to act. It connects the pre-2018 work to the manufacturing volume first published in 2021, then to the 2026 HCLM programme and its related experiments. [Course perspective and sources](edition/perspective.md)
+
+| Study | What the student can test |
+|---|---|
+| [Sensor error and sequential monitoring](lectures/09-industrial-monitoring.md) | Run the same stable production paths through two normalisations and count first false alarms within 250 batches. |
+| [Rotating-machine diagnosis](cases/vibration.md) | Explain why a detector sees a spectral line at nominal speed and loses it on a faster machine. |
+| [HCLM and inspection-policy updates](lectures/10-governed-updates.md) | Pair decisions before and after a proposed update, estimate lost incumbent successes by lot, and determine whether release is justified. |
+
+The research exercises use the [HCLM controller](https://github.com/kimphuctran/HCLM-CAN-WE-TRUST-THE-NEXT-AI-UPDATE), [TEX-KNOW](https://github.com/kimphuctran/TEX-KNOW) and [MIPST-KNOW](https://github.com/kimphuctran/MIPST-KNOW) to compare three decisions: whether to accept a learning update, how much information an inspection needs, and how to protect several incumbent procedures. The companion courses supply the mathematics, feedback control and instrumentation background. [Engineering Mathematics](https://github.com/kimphuctran/engineering-mathematics) · [Automatic Control Theory](https://github.com/kimphuctran/automatic-control-theory) · [Industrial Automatic Control Devices](https://github.com/kimphuctran/industrial-automatic-control-devices)
 
 ## What students will learn
 
@@ -27,6 +41,8 @@ Students should be familiar with functions, vectors, means and simple probabilit
 | 6 | [Trees, forests and boosting](lectures/06-trees-ensembles.md) | How much does a split reduce impurity, and why average several trees? |
 | 7 | [Principal components and clustering](lectures/07-pca-clustering.md) | What can go missing when two correlated sensors are reduced to one score? |
 | 8 | [Neural networks and backpropagation](lectures/08-neural-networks.md) | How does one observation change a weight in a hidden layer? |
+| 9 | [Industrial monitoring under sensor error](lectures/09-industrial-monitoring.md) | Can a process shift be distinguished from an instrument bias with these readings? |
+| 10 | [Observable and protected updates](lectures/10-governed-updates.md) | Which previously correct decisions are lost if the inspection policy changes? |
 
 Each unit contains a worked example and three exercises with solutions. The [practical handouts](labs/README.md) explain the experiments, give reference outputs and identify decisions students should justify.
 
@@ -42,6 +58,8 @@ Each unit contains a worked example and three exercises with solutions. The [pra
 | 6 | 3 h | Unsupervised structure (unit 7, practical 4) | Compare principal scores, reconstruction errors and cluster assignments. |
 | 7 | 3 h | Backpropagation and model selection (unit 8, practical 3) | Compute a gradient and interpret one misclassified digit. |
 | 8 | 3 h | [Textile inspection capstone](capstone/README.md) | Defend a policy using missed defects, unnecessary inspections and held-out cost. |
+
+For an industrial version within the same 24 hours, use the sensor-error example in session 3, replace the second classifier comparison in session 4 with the vibration case, and use the paired policy audit as the decision exercise in session 8. The extended chapters support preparation and independent study.
 
 ## Run the Python material
 
@@ -59,6 +77,9 @@ python labs/02_classification.py
 python labs/03_trees_and_networks.py
 python labs/04_pca_clustering.py
 python capstone/inspection.py
+python labs/05_process_monitoring.py
+python labs/06_policy_audit.py
+python labs/07_vibration_orders.py
 ```
 
 The [capstone brief and worked discussion](capstone/README.md) explain how to choose an inspection threshold on validation lots, compare it against constant policies and measure its cost on the final 12 lots. All project data are synthetic.

@@ -38,6 +38,10 @@ From the repository root, run `python capstone/inspection.py` after installing t
 
 Switching from the validation threshold to the cost rule adds 58 inspections. The table shows 49 additional false alarms and nine fewer misses. The loss drops by $(8\times9-49)/360=23/360$ per roll. The validation-selected rule minimized measured loss on the middle 12 lots. Finite samples can reverse the ordering on the final 12. Report all prespecified policies and retain the test set's role as a one-time evaluation.
 
+## Would the change be approved?
+
+Average loss falls by 23 units on 360 rolls when the lower threshold is used. Pair the decisions before proposing a change. The lower threshold corrects nine missed defects and turns 49 previously correct passes into unnecessary inspections. In the release exercise the relevant question is how much evidence 12 production lots provide for limiting these losses in subsequent use. Record the incumbent, proposed action, extra workload, protected outcome and reviewer. [Paired policy audit and worked decision](../lectures/10-governed-updates.md)
+
 ## Student submission
 
 Submit a two-page technical note with the population, the decision time, the split, both baselines and the false-alarm/miss trade-off. Include one reconstructed calculation and discuss whether the result warrants a trial on a different weaving line. Supply the command you ran and identify one assumption that could change the decision.

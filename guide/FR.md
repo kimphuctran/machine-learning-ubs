@@ -15,3 +15,7 @@ Le [diaporama en français](../slides/Diaporama_FR.pdf) accompagne les séances.
 | [Projet de contrôle textile](../capstone/README.md) | Quels rouleaux inspecter si laisser passer un défaut coûte huit fois plus qu’une fausse alerte ? |
 
 Les [consignes de TP](../labs/README.md) donnent les résultats de référence. Les [instructions d’installation et le programme des séances](../README.md) sont disponibles à la racine du dépôt.
+
+## Du signal industriel à la décision
+
+Les travaux de 2016 sur la surveillance des rapports de qualité et le projet éolien mené à Grenoble en 2016–2017 éclairent deux questions du cours : comment propager une erreur de mesure et comment reconnaître un défaut si la vitesse change ? L’édition 2026 reprend ces questions sur des données simulées, puis examine dans le cadre HCLM quelles preuves et quelle autorité sont nécessaires pour modifier une règle d’inspection. [Étude de surveillance](../lectures/09-industrial-monitoring.md) · [Cas de vibration](../cases/vibration.md) · [Audit de la décision](../lectures/10-governed-updates.md)

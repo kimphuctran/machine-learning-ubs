@@ -27,6 +27,16 @@ def book_markdown(sources):
             return match[1] + target.as_posix() + ")"
 
         content = re.sub(r"(!\[[^\]]*\]\()([^()]+)\)", figure_path, content)
+        # Relative course links should open the reading or program from the PDF.
+        def public_link(match):
+            target = match[2]
+            if target.startswith(("https://", "http://", "#")):
+                return match[0]
+            relative = (source.parent / target).resolve().relative_to(ROOT)
+            return f"{match[1]}https://github.com/kimphuctran/machine-learning-ubs/blob/master/{relative.as_posix()})"
+
+        content = re.sub(r"(?<!!)(\[[^\]\n]+\]\()([^()]+)\)", public_link, content)
+
         chapters.append(content)
     return "\n\n".join(chapters)
 
@@ -56,9 +66,15 @@ def typeset(sources, work):
 
 def main():
     lectures = sorted((ROOT / "lectures").glob("[0-9][0-9]-*.md"))
-    if [int(source.name[:2]) for source in lectures] != list(range(9)):
-        raise ValueError("The coursebook requires lecture sources numbered 00 through 08.")
-    sources = [*lectures, ROOT / "labs" / "README.md", ROOT / "capstone" / "README.md"]
+    if [int(source.name[:2]) for source in lectures] != list(range(11)):
+        raise ValueError("The coursebook requires lecture sources numbered 00 through 10.")
+    sources = [
+        EDITION / "perspective.md",
+        *lectures,
+        ROOT / "cases" / "vibration.md",
+        ROOT / "labs" / "README.md",
+        ROOT / "capstone" / "README.md",
+    ]
     with tempfile.TemporaryDirectory() as directory:
         built = typeset(sources, Path(directory))
         shutil.copyfile(built, PDF)

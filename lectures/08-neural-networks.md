@@ -59,6 +59,10 @@ A common penalty is $\lambda(\lVert W\rVert_F^2+\lVert v\rVert_2^2)/2$. Its grad
 
 Network width, regularisation and the number of epochs affect the fitted function jointly. Record the seed, split, learning-rate schedule and stopping criterion so that another learner can reproduce the comparison. A probability returned by a sigmoid still requires a calibration check if it will determine costly actions.
 
+## An update the monitored probes cannot see
+
+Backpropagation computes a direction in parameter space. A validation system sees only the outputs it records. If a probe records a single score $q(\theta)=\theta_1+\theta_2$, a proposed change $(0.1,-0.1)$ leaves that score unchanged, whereas the output $r(\theta)=\theta_1-\theta_2$ rises by 0.2. A flat trace on $q$ therefore supplies no evidence that $r$ stayed stable. For an inspection network, a probe set that omits glossy or fast-moving material can create a related gap in coverage. Unit 10 examines how HCLM formalises observability and protected risks, and how a downstream decision can use independent review. [Governed updates](10-governed-updates.md)
+
 ## Exercises
 
 1. Keep the original weights in the worked example but change the hidden bias to $-1$. Which parameters receive a nonzero data gradient on this example?

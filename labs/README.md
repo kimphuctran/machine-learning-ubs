@@ -14,7 +14,7 @@ python labs/03_trees_and_networks.py
 python labs/04_pca_clustering.py
 ```
 
-All four programs run independently and offline once the dependencies are installed. The digit images ship with scikit-learn. The other datasets are generated in the corresponding script. Every example prints its selection criterion and its final results to the terminal.
+The four core programs run independently and offline once the dependencies are installed. The digit images ship with scikit-learn. The other datasets are generated in the corresponding script. Every example prints its selection criterion and its final results to the terminal.
 
 When you extend a practical, decide on the comparison and metric before inspecting the holdout. Use training folds to explore your changes. If you have already used the holdout to guide a revision, treat it as development data when you report that revision.
 
@@ -57,6 +57,14 @@ When you extend a practical, decide on the comparison and metric before inspecti
 3. A colleague renumbers every cluster. Which of the reported scores change, and why? Explain why direct equality between class IDs and cluster IDs would give a misleading assessment.
 
 **Reference run.** The components retain 0.993 of the training variance. Training silhouettes select three clusters (0.718). Held-out squared distortion per standardized sensor falls from 1.113 for the global centre to 0.130 for the learned centroids. PCA reconstruction error is 0.008 in the same units. The adjusted Rand index is 1.000 against the deliberately well-separated synthetic labels. As a training-only extension, increase the within-regime spread and examine how the silhouette and centroids respond.
+
+## Industrial extension practicals
+
+5. Run `python labs/05_process_monitoring.py`. Change only the scale used to standardise the synthetic sensor readings. Reconstruct the chance of a first alarm in 250 batches and explain the role of paths that did not signal.
+6. Run `python labs/06_policy_audit.py`. Compare joint and conditional fractions of previously correct decisions lost. Run again with `--authorize` and explain why a reviewer's consent alone cannot make the measured evidence sufficient.
+7. Run `python labs/07_vibration_orders.py`. Locate a known order of a rotating machine at two shaft speeds. Explain the fixed-band detector's simultaneous loss of false and true positives at high speed, then specify a check for missing or unreliable tachometer readings.
+
+Each extension is independently runnable after the course dependencies are installed. Compare the output with the worked [monitoring chapter](../lectures/09-industrial-monitoring.md), [policy audit](../lectures/10-governed-updates.md) or [spectral case](../cases/vibration.md). All three use generated teaching data.
 
 ## What to hand in
 

@@ -15,3 +15,7 @@ Bắt đầu bằng [bài nhập môn Python](../lectures/00-python.md). Hãy t�
 | [Đồ án kiểm tra cuộn vải](../capstone/README.md) | Chọn cuộn nào để kiểm tra khi bỏ sót lỗi tốn gấp tám lần một cảnh báo nhầm? |
 
 [Xem hướng dẫn cài đặt và lịch học gợi ý](../README.md). [Phiếu thực hành](../labs/README.md) ghi rõ số liệu đối chiếu để sinh viên tự kiểm tra.
+
+## Từ giám sát quá trình đến quyết định công nghiệp
+
+Năm 2016, thầy nghiên cứu ảnh hưởng của sai số đo khi theo dõi tỷ số chất lượng. Trong giai đoạn 2016–2017 tại Grenoble, thầy nghiên cứu giám sát phổ và nhận dạng hỏng hóc trên tuabin gió. Hai tình huống trong ấn bản 2026 cho phép sinh viên tự kiểm tra vì sao cảm biến lệch có thể trông giống một thay đổi của quá trình, và vì sao tín hiệu rung chuyển tần số khi tốc độ quay đổi. Phần HCLM dùng một bài toán kiểm tra cuộn vải để xem xét những quyết định đúng có thể bị mất khi đổi chính sách và người có thẩm quyền duyệt thay đổi. [Chương giám sát](../lectures/09-industrial-monitoring.md) · [Tình huống rung động](../cases/vibration.md) · [Kiểm định chính sách](../lectures/10-governed-updates.md)

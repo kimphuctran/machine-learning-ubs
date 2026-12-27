@@ -45,6 +45,10 @@ $$
 
 Precision depends on defect prevalence, even at fixed recall and false-positive rate. A validation set enriched with defective parts can make the precision appear much higher than operators will see. Report how the sample was constructed and the class counts. Compare models on the same held-out items. To quantify sampling uncertainty, resample independent units together with all of their predictions, preserving pairing between methods. With few machines or a single future period, present per-machine or per-period results and state what remains untested.
 
+## One window, one machine, or one production campaign?
+
+A false-alarm fraction on labelled windows and the chance that an operator receives at least one false alarm during a shift answer different questions. For $m$ independent healthy windows with constant flag probability $p$, the latter probability is $1-(1-p)^m$. At $p=0.01$ and $m=100$, it is about 0.634. Adjacent vibration windows may share a transient, and a sequential chart reuses past measurements. In either situation the independence calculation loses its justification. Resample whole machines or campaigns when that is the unit about which you need evidence. The monitoring practical measures the first alarm directly on complete synthetic trajectories. [Process-monitoring practical](../labs/05_process_monitoring.py)
+
 ## Exercises
 
 1. For A and B, let the missed-defect cost be $r$ and the false-alarm cost be 1. For which $r$ is A cheaper? Give an operational interpretation of the boundary.

@@ -56,6 +56,10 @@ The input metric controls the answer. Concatenating ten highly correlated vibrat
 
 For $k$-means, inertia alone will favour ever more centres. Compare stability across independent batches, inspect cluster sizes, and test whether the prototypes aid a concrete downstream task. On a new batch, keep the fitted transformation and centres fixed when evaluating their transportability. Cluster numbers are arbitrary identifiers, so compare partitions up to a permutation of labels.
 
+## Which change can the representation reveal?
+
+A retained PCA score and a reconstruction residual answer separate questions. The first can follow common sensor motion; the second can expose loss of agreement. A spectral representation has an analogous engineering choice: a fixed band records power at given frequencies, whereas a band centred on a shaft order follows a component as speed changes. On a new machine a representation can be calculated exactly and still miss the operational fault of interest. In the vibration case, predict the two band centres for a 13 Hz shaft before looking at the spectra. Then identify which physical measurement would make the second representation unavailable. [Worked vibration case](../cases/vibration.md)
+
 ## Exercises
 
 1. Compute both principal scores for $(1,2)$. What is its one-component squared reconstruction error?
