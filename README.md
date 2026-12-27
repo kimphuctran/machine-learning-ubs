@@ -4,6 +4,8 @@
 
 Kim Phuc Tran developed and taught this course in **2017–2018**. This **December 2026 teaching edition** brings together the lecture notes, a French classroom slide deck, Python practicals and a textile inspection project. The [teaching and editorial history](HISTORY.md) records both dates.
 
+Kim Phuc Tran’s teaching appointment at UBS ran from December 2017 to August 2018. These tutorials formed part of the teaching he had developed since 2009, beginning with engineering mathematics and automatic control in Vietnam. He joined ENSAIT in September 2018. [Teaching record, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
 [English coursebook (PDF)](edition/Machine_Learning_UBS.pdf) · [Diaporama en français (PDF)](slides/Diaporama_FR.pdf) · [Python practicals](labs/README.md) · [Français](guide/FR.md) · [Nederlands](guide/NL.md) · [Tiếng Việt](guide/VI.md)
 
 ## What students will learn

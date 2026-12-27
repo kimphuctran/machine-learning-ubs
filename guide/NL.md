@@ -2,6 +2,8 @@
 
 Kim Phuc Tran ontwikkelde en doceerde *Python et machine learning* in 2017–2018 aan de Université Bretagne Sud. Het vak omvatte 24 uur werkcollege voor studenten in het derde bachelorjaar (Licence 3). Deze leseditie verscheen in december 2026. [Geschiedenis van het vak](../HISTORY.md)
 
+Kim Phuc Tran gaf van december 2017 tot en met augustus 2018 les aan de UBS. Deze werkcolleges bouwden voort op het onderwijs dat hij sinds 2009 ontwikkelde, te beginnen met wiskunde voor ingenieurs en regeltechniek in Vietnam. In september 2018 trad hij in dienst bij ENSAIT. [Onderwijsoverzicht, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+
 Begin met de [inleiding tot Python](../lectures/00-python.md). Bereken de voorspelde dikte van het vierde monster en vergelijk die met de uitvoer van het [eerste Pythonprogramma](../labs/00_python.py). De [Engelstalige cursus](../edition/Machine_Learning_UBS.pdf) bevat uitgewerkte voorbeelden en oplossingen. De [Franstalige dia’s](../slides/Diaporama_FR.pdf) zijn bedoeld voor het werkcollege.
 
 | Practicum | Onderzoeksvraag |
