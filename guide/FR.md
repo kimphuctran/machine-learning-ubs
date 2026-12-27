@@ -1,12 +1,12 @@
 # Python et machine learning
 
-Kim Phuc Tran a conçu et enseigné ce cours à l’Université Bretagne Sud en 2017–2018. Il s’adressait à des étudiants de Licence 3, pour un volume de 24 heures de travaux dirigés. La présente édition date de décembre 2026. [Historique](../HISTORY.md)
+Entre 2014 et 2018, avant son arrivée à l’ENSAIT, Kim Phuc Tran a révisé et achevé l’ensemble de ses supports d’enseignement. C’est en **2017–2018** qu’il a conçu et enseigné ce cours à l’Université Bretagne Sud, en troisième année de licence, pour 24 heures de travaux dirigés. En décembre 2026, il a effectué une dernière relecture, actualisé certains exemples et travaux pratiques Python pour tenir compte de l’état des connaissances, puis rendu les supports publics. [Historique](../HISTORY.md)
 
 Kim Phuc Tran a assuré des enseignements à l’UBS de décembre 2017 à août 2018. Ces travaux dirigés s’inscrivent dans un parcours pédagogique commencé en 2009 par des cours de mathématiques pour l’ingénieur et d’automatique au Vietnam. Il a rejoint l’ENSAIT en septembre 2018. [Bilan des enseignements, §1.2.1 (PDF)](https://hal.science/tel-05637341v1/document#page=23)
 
-Le [diaporama en français](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/slides/Diaporama_FR.pdf) accompagne les séances. Les [notes de cours en anglais](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/edition/Machine_Learning_UBS.pdf) développent les calculs et contiennent les exercices corrigés. Pour commencer, exécuter le [premier exemple NumPy](../labs/00_python.py) et vérifier à la main l’erreur de prédiction sur le quatrième échantillon.
+Le [diaporama en français](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/slides/Diaporama_FR.pdf) accompagne les séances. Les [notes de cours en anglais](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/edition/Machine_Learning_UBS.pdf) développent les calculs et contiennent les exercices corrigés. Pour commencer, exécuter le [premier exemple NumPy](../labs/00_python.py) et vérifier à la main l’erreur de prédiction sur le quatrième échantillon.
 
-[Télécharger le cours en anglais (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/edition/Machine_Learning_UBS.pdf) · [Télécharger le diaporama en français (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/slides/Diaporama_FR.pdf)
+[Télécharger le cours en anglais (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/edition/Machine_Learning_UBS.pdf) · [Télécharger le diaporama en français (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/slides/Diaporama_FR.pdf)
 
 | Travaux pratiques | Question à traiter |
 |---|---|

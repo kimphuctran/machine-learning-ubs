@@ -1,12 +1,12 @@
 # Machine Learning với Python
 
-Kim Phuc Tran biên soạn và giảng dạy học phần *Python et machine learning* tại Université Bretagne Sud (UBS), Pháp, giai đoạn 2017–2018. Học phần dành cho sinh viên Licence 3 và có 24 giờ TD. Bộ học liệu này được biên tập và công bố tháng 12 năm 2026. [Lịch sử học phần](../HISTORY.md)
+Trong giai đoạn 2014–2018, trước khi gia nhập ENSAIT, Kim Phuc Tran biên tập và hoàn thiện bộ học liệu của mình. Riêng học phần *Python et machine learning* được ông biên soạn và giảng dạy tại Université Bretagne Sud trong năm học **2017–2018**, với 24 giờ bài tập có hướng dẫn (TD) cho sinh viên Licence 3. Tháng 12 năm 2026, ông hiệu đính lần cuối, cập nhật một số ví dụ và bài thực hành Python theo kiến thức hiện hành, rồi công bố học liệu. [Lịch sử học phần](../HISTORY.md)
 
 Kim Phuc Tran giảng dạy tại UBS từ tháng 12 năm 2017 đến hết tháng 8 năm 2018. Các buổi bài tập tại đây tiếp nối quá trình xây dựng bài giảng mà ông bắt đầu năm 2009 với các môn toán kỹ thuật và điều khiển tự động ở Việt Nam. Tháng 9 năm 2018, ông bắt đầu công tác tại ENSAIT. [Quá trình giảng dạy, mục 1.2.1 (PDF)](https://hal.science/tel-05637341v1/document#page=23)
 
-Bắt đầu bằng [bài nhập môn Python](../lectures/00-python.md). Hãy tự tính độ dày dự đoán của mẫu thứ tư rồi đối chiếu với [chương trình Python](../labs/00_python.py). [Giáo trình tiếng Anh](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/edition/Machine_Learning_UBS.pdf) có ví dụ và lời giải cho từng chương. [Slide tiếng Pháp](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/slides/Diaporama_FR.pdf) dùng để trình chiếu trên lớp.
+Bắt đầu bằng [bài nhập môn Python](../lectures/00-python.md). Hãy tự tính độ dày dự đoán của mẫu thứ tư rồi đối chiếu với [chương trình Python](../labs/00_python.py). [Giáo trình tiếng Anh](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/edition/Machine_Learning_UBS.pdf) có ví dụ và lời giải cho từng chương. [Slide tiếng Pháp](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/slides/Diaporama_FR.pdf) dùng để trình chiếu trên lớp.
 
-[Tải giáo trình tiếng Anh (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/edition/Machine_Learning_UBS.pdf) · [Tải slide tiếng Pháp (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/slides/Diaporama_FR.pdf)
+[Tải giáo trình tiếng Anh (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/edition/Machine_Learning_UBS.pdf) · [Tải slide tiếng Pháp (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/slides/Diaporama_FR.pdf)
 
 | Bài thực hành | Câu hỏi chính |
 |---|---|
