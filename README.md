@@ -8,8 +8,8 @@ Kim Phuc Tran’s teaching appointment at UBS ran from December 2017 to August 2
 
 | Course material | Read online | Download |
 |---|---|---|
-| English coursebook, 40 pages | [Read the coursebook](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@master/edition/Machine_Learning_UBS.pdf) | [Download the English PDF](https://github.com/kimphuctran/machine-learning-ubs/raw/refs/heads/master/edition/Machine_Learning_UBS.pdf) |
-| Diaporama en français, 34 pages | [Lire le diaporama](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@master/slides/Diaporama_FR.pdf) | [Télécharger le PDF français](https://github.com/kimphuctran/machine-learning-ubs/raw/refs/heads/master/slides/Diaporama_FR.pdf) |
+| English coursebook, 40 pages | [Read the coursebook](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/edition/Machine_Learning_UBS.pdf) | [Download the English PDF](https://github.com/kimphuctran/machine-learning-ubs/raw/2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/edition/Machine_Learning_UBS.pdf) |
+| Diaporama en français, 34 pages | [Lire le diaporama](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/slides/Diaporama_FR.pdf) | [Télécharger le PDF français](https://github.com/kimphuctran/machine-learning-ubs/raw/2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/slides/Diaporama_FR.pdf) |
 
 [Teaching website](https://sites.google.com/view/kim-phuc-tran/home#h.rjfznvlrya9m_l) · [Lecture notes on GitHub](lectures/00-python.md) · [Python practicals](labs/README.md) · [Français](guide/FR.md) · [Nederlands](guide/NL.md) · [Tiếng Việt](guide/VI.md)
 

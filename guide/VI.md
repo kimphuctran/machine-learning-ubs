@@ -4,9 +4,9 @@ Kim Phuc Tran biên soạn và giảng dạy học phần *Python et machine lea
 
 Kim Phuc Tran giảng dạy tại UBS từ tháng 12 năm 2017 đến hết tháng 8 năm 2018. Các buổi bài tập tại đây tiếp nối quá trình xây dựng bài giảng mà ông bắt đầu năm 2009 với các môn toán kỹ thuật và điều khiển tự động ở Việt Nam. Tháng 9 năm 2018, ông bắt đầu công tác tại ENSAIT. [Quá trình giảng dạy, mục 1.2.1 (PDF)](https://hal.science/tel-05637341v1/document#page=23)
 
-Bắt đầu bằng [bài nhập môn Python](../lectures/00-python.md). Hãy tự tính độ dày dự đoán của mẫu thứ tư rồi đối chiếu với [chương trình Python](../labs/00_python.py). [Giáo trình tiếng Anh](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@master/edition/Machine_Learning_UBS.pdf) có ví dụ và lời giải cho từng chương. [Slide tiếng Pháp](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@master/slides/Diaporama_FR.pdf) dùng để trình chiếu trên lớp.
+Bắt đầu bằng [bài nhập môn Python](../lectures/00-python.md). Hãy tự tính độ dày dự đoán của mẫu thứ tư rồi đối chiếu với [chương trình Python](../labs/00_python.py). [Giáo trình tiếng Anh](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/edition/Machine_Learning_UBS.pdf) có ví dụ và lời giải cho từng chương. [Slide tiếng Pháp](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/slides/Diaporama_FR.pdf) dùng để trình chiếu trên lớp.
 
-[Tải giáo trình tiếng Anh (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/refs/heads/master/edition/Machine_Learning_UBS.pdf) · [Tải slide tiếng Pháp (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/refs/heads/master/slides/Diaporama_FR.pdf)
+[Tải giáo trình tiếng Anh (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/edition/Machine_Learning_UBS.pdf) · [Tải slide tiếng Pháp (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/2f32c9fc5ca2ee3ee3c57bf5919893a7a177f998/slides/Diaporama_FR.pdf)
 
 | Bài thực hành | Câu hỏi chính |
 |---|---|
