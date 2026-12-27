@@ -1,77 +1,48 @@
-\documentclass[11pt,a4paper,oneside,openany]{report}
-\usepackage[left=20.5mm,right=20.5mm,top=21.5mm,bottom=20.5mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+% Public teaching edition. Obtain the publisher's SNmono v6.00 class as described in README.md.
+\documentclass[graybox,envcountchap,openany]{SNmono}
+\usepackage[paperwidth=170mm,paperheight=244mm,textwidth=124mm,textheight=191mm,centering,headheight=12pt,headsep=6mm,footskip=11mm]{geometry}
 \usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont[Scale=MatchLowercase]{Liberation Mono}
 \usepackage{amsmath,amssymb,unicode-math}
-\setmainfont{Latin Modern Roman}
-\setsansfont{Latin Modern Sans}
-\setmonofont[Scale=0.90]{Latin Modern Mono}
 \setmathfont{Latin Modern Math}
-\usepackage{xcolor,graphicx,calc,booktabs,longtable,array,caption}
-\usepackage{titlesec,fancyhdr,enumitem,parskip,fvextra,etoolbox}
-\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=teal,pdfauthor={Kim Phuc Tran},pdftitle={Machine Learning with Python}]{hyperref}
-\definecolor{ink}{HTML}{182D3B}
-\definecolor{teal}{HTML}{176555}
-\definecolor{muted}{HTML}{465E69}
-\definecolor{linecol}{HTML}{A8C6BF}
+\usepackage{graphicx,calc,booktabs,longtable,array,multicol,etoolbox,fvextra}
+\usepackage[hidelinks,bookmarksnumbered,pdfpagelabels]{hyperref}
+\hypersetup{pdfauthor={Kim Phuc Tran},pdftitle={Machine Learning with Python},pdfsubject={Université Bretagne Sud, 2017–2018; English teaching edition, 2026}}
 \urlstyle{same}
 \providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
 \providecommand{\pandocbounded}[1]{#1}
 \makeatletter
 \def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+% This teaching edition carries only the author's imprint.
+\patchcmd{\@maketitle}{{\Large Springer Nature\par}}{}{}{\PackageError{coursebook}{Review the title page for the installed SNmono version}{}}
 \makeatother
 \setkeys{Gin}{width=\maxwidth,height=0.32\textheight,keepaspectratio}
-\linespread{0.98}
+\renewcommand{\clearemptydoublepage}{\clearpage}
 \setcounter{tocdepth}{0}
-\setcounter{secnumdepth}{-1}
-\titleformat{\chapter}[block]{\raggedright\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont}{}{0pt}{}
-\titlespacing*{\chapter}{0pt}{0pt}{13pt}
-\titleformat{\section}{\raggedright\sffamily\bfseries\color{teal}\fontsize{14}{17}\selectfont}{}{0pt}{}
-\titlespacing*{\section}{0pt}{13pt plus 2pt minus 2pt}{4pt}
-\titleformat{\subsection}{\sffamily\bfseries\color{ink}\large}{}{0pt}{}
-\titlespacing*{\subsection}{0pt}{8pt}{3pt}
-\setlist{leftmargin=*,topsep=3pt,itemsep=3pt}
-\setlength{\parskip}{3.5pt plus 1pt minus 1pt}
-\setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
 \setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.2}
+\renewcommand{\arraystretch}{1.12}
 \AtBeginEnvironment{longtable}{\small}
-\setlength{\LTpre}{4pt}
-\setlength{\LTpost}{5pt}
-\captionsetup{font=small,labelfont={bf,sf},justification=raggedright,singlelinecheck=false}
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\small}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{muted}Machine Learning with Python}
-\fancyhead[R]{\small\sffamily\color{muted}Université Bretagne Sud}
-\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\small\sffamily\color{ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
 \raggedbottom
 \begin{document}
-\begin{titlepage}
-\thispagestyle{empty}
-{\sffamily\bfseries\large\color{teal}Université Bretagne Sud}\par
-\vspace{4mm}
-{\color{linecol}\rule{\linewidth}{1.2pt}}
-\vspace*{28mm}
-
-{\sffamily\bfseries\fontsize{40}{44}\selectfont\color{ink}Machine Learning\\with Python}\par
-\vspace{5mm}
-{\sffamily\fontsize{19}{23}\selectfont\color{teal}Python et machine learning}\par
-\vspace{18mm}
-{\sffamily\large\color{muted}Industrial measurement, fault diagnosis and governed learning}\\[7mm]{\Large Kim Phuc Tran}\par
-\vfill
-{\color{linecol}\rule{\linewidth}{0.7pt}}\par
-\vspace{3mm}
-{\sffamily\bfseries\color{ink}Licence 3\hspace{0.65em}·\hspace{0.65em}24 h TD}\par
-{Pre-ENSAIT teaching collection edited and completed, 2014–2018}\par
-{UBS course prepared and taught, 2017–2018}\par
-{Final editing, selected updates and public release, December 2026}\par
-\end{titlepage}
-\pagenumbering{roman}
+\hypersetup{pageanchor=false}
+\author{Kim Phuc Tran}
+\title{Machine Learning with Python}
+\subtitle{Industrial measurement, fault diagnosis and governed learning}
+\date{English teaching edition, December 2026\\[1em]
+\normalsize Université Bretagne Sud\\
+Python et machine learning · Licence 3 · 24 h TD\\[.55em]
+Pre-ENSAIT collection edited and completed, 2014–2018\\
+UBS course prepared and taught, 2017–2018\\
+Final editing, selected updates and public release, 2026}
+\maketitle
+\frontmatter
+\setcounter{page}{1}
+\hypersetup{pageanchor=true}
 \tableofcontents
-\clearpage
-\pagenumbering{arabic}
+\setcounter{secnumdepth}{-1}
 $body$
 \end{document}

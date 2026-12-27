@@ -1,5 +1,6 @@
 """Rebuild the English coursebook using Pandoc 3 and XeLaTeX (TeX Live)."""
 
+import os
 import re
 import shutil
 import subprocess
@@ -16,10 +17,11 @@ def book_markdown(sources):
     chapters = []
     for source in sources:
         content = source.read_text(encoding="utf-8")
-        if source.parent.name == "lectures":
-            number = int(source.name[:2])
+        if source.name == "perspective.md":
+            content = re.sub(r"^# (.+)$", r"# \1 {.unnumbered}", content, count=1, flags=re.MULTILINE)
+        elif source.parent.name == "lectures":
             title = re.compile(r"^# (?:\d+[\s.·–—-]+)?(.*?)\s*$", re.MULTILINE)
-            content = title.sub(lambda match: f"# {number:02d}. {match[1]}", content, count=1)
+            content = title.sub(lambda match: f"# {match[1]}", content, count=1)
         # XeLaTeX runs in the project root, while the Markdown figures are
         # addressed relative to the source chapter on GitHub.
         def figure_path(match):
@@ -37,6 +39,10 @@ def book_markdown(sources):
 
         content = re.sub(r"(?<!!)(\[[^\]\n]+\]\()([^()]+)\)", public_link, content)
 
+        if source.name == "00-python.md":
+            chapters.append(r"\mainmatter" + "\n" + r"\setcounter{chapter}{-1}" + "\n" + r"\setcounter{secnumdepth}{2}")
+        elif source.parent.name == "cases":
+            chapters.append(r"\appendix")
         chapters.append(content)
     return "\n\n".join(chapters)
 
@@ -53,11 +59,14 @@ def typeset(sources, work):
         ],
         cwd=ROOT, check=True,
     )
+    # Search the template directory as well as the normal TeX installation.
+    env = os.environ.copy()
+    env["TEXINPUTS"] = str(EDITION) + os.pathsep + env.get("TEXINPUTS", "")
     for _ in range(2):
         result = subprocess.run(
             ["xelatex", "-halt-on-error", "-interaction=nonstopmode", "-no-shell-escape",
              f"-output-directory={work}", str(tex)],
-            cwd=ROOT, capture_output=True, text=True,
+            cwd=ROOT, env=env, capture_output=True, text=True,
         )
         if result.returncode:
             raise RuntimeError("\n".join(result.stdout.splitlines()[-30:]))

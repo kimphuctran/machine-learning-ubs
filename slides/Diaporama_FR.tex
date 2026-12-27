@@ -1,30 +1,33 @@
 % Compiler avec XeLaTeX. Les schémas sont tracés dans ce fichier.
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage{fontspec}
-\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{}
+\setsansfont{Liberation Sans}
+\setmainfont{Liberation Serif}
+\setmonofont[Scale=MatchLowercase]{Liberation Mono}
+\usefonttheme{professionalfonts}
 \usepackage{booktabs,mathtools,tikz}
 \usetikzlibrary{arrows.meta,positioning}
-\definecolor{encre}{HTML}{183348}
+\definecolor{encre}{HTML}{171717}
 \definecolor{menthe}{HTML}{007A72}
 \definecolor{ocre}{HTML}{AD4B18}
 \definecolor{pale}{HTML}{E8F4F2}
-\definecolor{gris}{HTML}{455767}
+\definecolor{gris}{HTML}{414141}
 \setbeamercolor{normal text}{fg=encre,bg=white}
 \setbeamercolor{frametitle}{fg=encre}
-\setbeamercolor{structure}{fg=menthe}
+\setbeamercolor{structure}{fg=encre}
 \setbeamercolor{footline}{fg=gris,bg=white}
 \setbeamertemplate{navigation symbols}{}
 \setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
-\setbeamertemplate{frametitle}{\vspace{0.20cm}\insertframetitle\par\vspace{0.11cm}{\color{menthe}\rule{1.05cm}{1.2pt}}}
-\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{frametitle}{\vspace{0.20cm}\insertframetitle\par\vspace{0.10cm}{\color{gris}\hrule height 0.35pt}\vspace{0.05cm}}
+\setbeamerfont{frametitle}{family=\rmfamily,series=\bfseries,size=\Large}
 \setbeamertemplate{footline}{%
   \leavevmode\begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.6ex,leftskip=.85cm,rightskip=.85cm]{footline}
   \small\insertsectionhead\hfill\insertframenumber
   \end{beamercolorbox}}
-\newcommand{\point}[1]{\par\medskip{\bfseries\color{menthe}#1}\par\smallskip}
-\newcommand{\question}[1]{\par\medskip{\color{ocre}\bfseries En TD}\enspace #1\par}
+\newcommand{\point}[1]{\par\medskip{\bfseries\color{encre}#1}\par\smallskip}
+\newcommand{\question}[1]{\par\medskip{\color{encre}\bfseries En TD}\enspace #1\par}
 \newcommand{\code}[1]{\texttt{\small #1}}
-\newcommand{\lectureSource}[2]{\href{#1}{\textcolor{menthe}{\underline{#2}}}}
+\newcommand{\lectureSource}[2]{\href{#1}{\textcolor{encre}{\underline{#2}}}}
 \newcommand{\referenceslide}[1]{\par\medskip{\scriptsize\color{gris}#1}\par}
 \newcommand{\vct}[1]{\boldsymbol{#1}}
 \tikzset{axe/.style={->,>=Stealth,draw=gris},trait/.style={thick,draw=menthe},info/.style={font=\small,text=encre,align=center},boite/.style={draw=menthe,fill=pale,rounded corners=2pt,minimum height=.7cm,inner sep=5pt,align=center}}
@@ -35,12 +38,13 @@
 
 \begin{frame}[plain]
 \vfill
-{\large\color{menthe} Université Bretagne Sud \enspace / \enspace Licence 3}\par
-\vspace{0.48cm}
-{\fontsize{31}{37}\selectfont\bfseries Python et machine learning}\par
-\vspace{0.23cm}{\color{menthe}\rule{1.7cm}{1.8pt}}\par
-\vspace{0.42cm}
-{\Large Kim Phuc Tran}\par
+{\rmfamily\Large Kim Phuc Tran}\par
+\vspace{0.56cm}
+{\rmfamily\fontsize{29}{34}\selectfont\bfseries Python et machine learning}\par
+\vspace{0.27cm}
+{\large Université Bretagne Sud \enspace · \enspace Licence 3}\par
+\vspace{0.13cm}
+{\normalsize Édition pédagogique française, décembre 2026}\par
 \vfill
 {\normalsize Conception et enseignement en 2017–2018 \enspace · \enspace 24 h de TD}\par
 \vspace{0.10cm}{\small\color{gris} Ensemble des supports avant l'ENSAIT : révision et achèvement en 2014–2018.}\par
@@ -215,8 +219,9 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import GridSearchCV
 model = make_pipeline(StandardScaler(), Ridge())
-search = GridSearchCV(model, {"ridge__alpha": [1, 10, 100]},
-                      cv=5, scoring="neg_root_mean_squared_error")
+search = GridSearchCV(
+    model, {"ridge__alpha": [1, 10, 100]},
+    cv=5, scoring="neg_root_mean_squared_error")
 search.fit(X_train, y_train)
 prediction = search.predict(X_test)
 \end{verbatim}
@@ -308,7 +313,7 @@ Proche de 10 tr/s & Bande d'ordre & 96/96 & 6/96\\
 \begin{columns}[c,onlytextwidth]
 \column{.48\textwidth}
 \centering
-\begin{tabular}{lrr}\toprule
+\setlength{\tabcolsep}{5pt}\begin{tabular}{lrr}\toprule
 Moteur & Régime (tr/min) & Vibration\\\midrule
 Requête & 1500 & 4\\
 A & 1510 & 8\\
