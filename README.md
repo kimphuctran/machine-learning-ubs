@@ -6,7 +6,12 @@ Kim Phuc Tran developed and taught this course in **2017–2018**. This **Decemb
 
 Kim Phuc Tran’s teaching appointment at UBS ran from December 2017 to August 2018. These tutorials formed part of the teaching he had developed since 2009, beginning with engineering mathematics and automatic control in Vietnam. He joined ENSAIT in September 2018. [Teaching record, §1.2.1 (PDF)](https://hal.science/tel-05637341v1/document#page=23)
 
-[Teaching website](https://sites.google.com/view/kim-phuc-tran/home#h.rjfznvlrya9m_l) · [English coursebook (PDF)](edition/Machine_Learning_UBS.pdf) · [Diaporama en français (PDF)](slides/Diaporama_FR.pdf) · [Python practicals](labs/README.md) · [Français](guide/FR.md) · [Nederlands](guide/NL.md) · [Tiếng Việt](guide/VI.md)
+| Course material | Read online | Download |
+|---|---|---|
+| English coursebook, 40 pages | [Read the coursebook](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@master/edition/Machine_Learning_UBS.pdf) | [Download the English PDF](https://github.com/kimphuctran/machine-learning-ubs/raw/refs/heads/master/edition/Machine_Learning_UBS.pdf) |
+| Diaporama en français, 34 pages | [Lire le diaporama](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@master/slides/Diaporama_FR.pdf) | [Télécharger le PDF français](https://github.com/kimphuctran/machine-learning-ubs/raw/refs/heads/master/slides/Diaporama_FR.pdf) |
+
+[Teaching website](https://sites.google.com/view/kim-phuc-tran/home#h.rjfznvlrya9m_l) · [Lecture notes on GitHub](lectures/00-python.md) · [Python practicals](labs/README.md) · [Français](guide/FR.md) · [Nederlands](guide/NL.md) · [Tiếng Việt](guide/VI.md)
 
 ## Industrial AI before 2018
 

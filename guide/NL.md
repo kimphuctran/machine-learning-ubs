@@ -4,7 +4,9 @@ Kim Phuc Tran ontwikkelde en doceerde *Python et machine learning* in 2017–201
 
 Kim Phuc Tran gaf van december 2017 tot en met augustus 2018 les aan de UBS. Deze werkcolleges bouwden voort op het onderwijs dat hij sinds 2009 ontwikkelde, te beginnen met wiskunde voor ingenieurs en regeltechniek in Vietnam. In september 2018 trad hij in dienst bij ENSAIT. [Onderwijsoverzicht, §1.2.1 (PDF)](https://hal.science/tel-05637341v1/document#page=23)
 
-Begin met de [inleiding tot Python](../lectures/00-python.md). Bereken de voorspelde dikte van het vierde monster en vergelijk die met de uitvoer van het [eerste Pythonprogramma](../labs/00_python.py). De [Engelstalige cursus](../edition/Machine_Learning_UBS.pdf) bevat uitgewerkte voorbeelden en oplossingen. De [Franstalige dia’s](../slides/Diaporama_FR.pdf) zijn bedoeld voor het werkcollege.
+Begin met de [inleiding tot Python](../lectures/00-python.md). Bereken de voorspelde dikte van het vierde monster en vergelijk die met de uitvoer van het [eerste Pythonprogramma](../labs/00_python.py). De [Engelstalige cursus](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@master/edition/Machine_Learning_UBS.pdf) bevat uitgewerkte voorbeelden en oplossingen. De [Franstalige dia’s](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@master/slides/Diaporama_FR.pdf) zijn bedoeld voor het werkcollege.
+
+[Download de Engelstalige cursus (pdf)](https://github.com/kimphuctran/machine-learning-ubs/raw/refs/heads/master/edition/Machine_Learning_UBS.pdf) · [Download de Franstalige dia’s (pdf)](https://github.com/kimphuctran/machine-learning-ubs/raw/refs/heads/master/slides/Diaporama_FR.pdf)
 
 | Practicum | Onderzoeksvraag |
 |---|---|
