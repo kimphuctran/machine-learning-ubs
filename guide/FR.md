@@ -4,9 +4,9 @@ Entre 2014 et 2018, avant son arrivée à l’ENSAIT, Kim Phuc Tran a révisé e
 
 Kim Phuc Tran a assuré des enseignements à l’UBS de décembre 2017 à août 2018. Ces travaux dirigés s’inscrivent dans un parcours pédagogique commencé en 2009 par des cours de mathématiques pour l’ingénieur et d’automatique au Vietnam. Il a rejoint l’ENSAIT en septembre 2018. [Bilan des enseignements, §1.2.1 (PDF)](https://hal.science/tel-05637341v1/document#page=23)
 
-Le [diaporama en français](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/slides/Diaporama_FR.pdf) accompagne les séances. Les [notes de cours en anglais](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/edition/Machine_Learning_UBS.pdf) développent les calculs et contiennent les exercices corrigés. Pour commencer, exécuter le [premier exemple NumPy](../labs/00_python.py) et vérifier à la main l’erreur de prédiction sur le quatrième échantillon.
+Le [diaporama en français](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@382225f52e386709d85d390bf407e257af7ce635/slides/Diaporama_FR.pdf) accompagne les séances. Les [notes de cours en anglais](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@382225f52e386709d85d390bf407e257af7ce635/edition/Machine_Learning_UBS.pdf) développent les calculs et contiennent les exercices corrigés. Pour commencer, exécuter le [premier exemple NumPy](../labs/00_python.py) et vérifier à la main l’erreur de prédiction sur le quatrième échantillon.
 
-[Télécharger le cours en anglais (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/edition/Machine_Learning_UBS.pdf) · [Télécharger le diaporama en français (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/slides/Diaporama_FR.pdf)
+[Télécharger le cours en anglais (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/382225f52e386709d85d390bf407e257af7ce635/edition/Machine_Learning_UBS.pdf) · [Télécharger le diaporama en français (PDF)](https://github.com/kimphuctran/machine-learning-ubs/raw/382225f52e386709d85d390bf407e257af7ce635/slides/Diaporama_FR.pdf)
 
 | Travaux pratiques | Question à traiter |
 |---|---|

@@ -4,9 +4,9 @@ Tussen 2014 en 2018, vóór zijn aanstelling bij ENSAIT, redigeerde en voltooide
 
 Kim Phuc Tran gaf van december 2017 tot en met augustus 2018 les aan de UBS. Deze werkcolleges bouwden voort op het onderwijs dat hij sinds 2009 ontwikkelde, te beginnen met wiskunde voor ingenieurs en regeltechniek in Vietnam. In september 2018 trad hij in dienst bij ENSAIT. [Onderwijsoverzicht, §1.2.1 (PDF)](https://hal.science/tel-05637341v1/document#page=23)
 
-Begin met de [inleiding tot Python](../lectures/00-python.md). Bereken de voorspelde dikte van het vierde monster en vergelijk die met de uitvoer van het [eerste Pythonprogramma](../labs/00_python.py). De [Engelstalige cursus](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/edition/Machine_Learning_UBS.pdf) bevat uitgewerkte voorbeelden en oplossingen. De [Franstalige dia’s](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/slides/Diaporama_FR.pdf) zijn bedoeld voor het werkcollege.
+Begin met de [inleiding tot Python](../lectures/00-python.md). Bereken de voorspelde dikte van het vierde monster en vergelijk die met de uitvoer van het [eerste Pythonprogramma](../labs/00_python.py). De [Engelstalige cursus](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@382225f52e386709d85d390bf407e257af7ce635/edition/Machine_Learning_UBS.pdf) bevat uitgewerkte voorbeelden en oplossingen. De [Franstalige dia’s](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@382225f52e386709d85d390bf407e257af7ce635/slides/Diaporama_FR.pdf) zijn bedoeld voor het werkcollege.
 
-[Download de Engelstalige cursus (pdf)](https://github.com/kimphuctran/machine-learning-ubs/raw/d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/edition/Machine_Learning_UBS.pdf) · [Download de Franstalige dia’s (pdf)](https://github.com/kimphuctran/machine-learning-ubs/raw/d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/slides/Diaporama_FR.pdf)
+[Download de Engelstalige cursus (pdf)](https://github.com/kimphuctran/machine-learning-ubs/raw/382225f52e386709d85d390bf407e257af7ce635/edition/Machine_Learning_UBS.pdf) · [Download de Franstalige dia’s (pdf)](https://github.com/kimphuctran/machine-learning-ubs/raw/382225f52e386709d85d390bf407e257af7ce635/slides/Diaporama_FR.pdf)
 
 | Practicum | Onderzoeksvraag |
 |---|---|

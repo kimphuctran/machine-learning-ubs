@@ -8,8 +8,8 @@ Kim Phuc Tran’s teaching appointment at UBS ran from December 2017 to August 2
 
 | Course material | Read online | Download |
 |---|---|---|
-| English coursebook, 40 pages | [Read the coursebook](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/edition/Machine_Learning_UBS.pdf) | [Download the English PDF](https://github.com/kimphuctran/machine-learning-ubs/raw/d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/edition/Machine_Learning_UBS.pdf) |
-| Diaporama en français, 34 pages | [Lire le diaporama](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/slides/Diaporama_FR.pdf) | [Télécharger le PDF français](https://github.com/kimphuctran/machine-learning-ubs/raw/d8ad2ad01aa6325c2ea369e0e73332caf1366fb8/slides/Diaporama_FR.pdf) |
+| English coursebook, 60 pages | [Read the coursebook](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@382225f52e386709d85d390bf407e257af7ce635/edition/Machine_Learning_UBS.pdf) | [Download the English PDF](https://github.com/kimphuctran/machine-learning-ubs/raw/382225f52e386709d85d390bf407e257af7ce635/edition/Machine_Learning_UBS.pdf) |
+| Diaporama en français, 34 pages | [Lire le diaporama](https://cdn.jsdelivr.net/gh/kimphuctran/machine-learning-ubs@382225f52e386709d85d390bf407e257af7ce635/slides/Diaporama_FR.pdf) | [Télécharger le PDF français](https://github.com/kimphuctran/machine-learning-ubs/raw/382225f52e386709d85d390bf407e257af7ce635/slides/Diaporama_FR.pdf) |
 
 [Teaching website](https://sites.google.com/view/kim-phuc-tran/home#h.rjfznvlrya9m_l) · [Lecture notes on GitHub](lectures/00-python.md) · [Python practicals](labs/README.md) · [Français](guide/FR.md) · [Nederlands](guide/NL.md) · [Tiếng Việt](guide/VI.md)
 
@@ -93,4 +93,6 @@ The [capstone brief and worked discussion](capstone/README.md) explain how to ch
 
 The [lecture sources](lectures/), [coursebook build files](edition/), [French slide source](slides/Diaporama_FR.tex) and [figure source](figures/draw_figures.py) accompany the PDFs.
 
-To rebuild the coursebook, install Pandoc 3 and XeLaTeX with the standard LaTeX packages and Latin Modern fonts, then run `python edition/build.py` from the repository root. To rebuild the slides, run `xelatex Diaporama_FR.tex` twice from the `slides` directory. Regenerating the illustrations additionally requires Matplotlib.
+The English coursebook uses Springer Nature’s `SNmono` monograph class v6.00 (11 November 2025), a 170 × 244 mm page and Liberation Serif. Chapter numbers 0–10 match the Python units. The French slides use Beamer at 16:9, with matching serif headings and Liberation Sans body text. Both are author-published teaching materials.
+
+For the coursebook, install Pandoc 3, XeLaTeX (TeX Live), Liberation Serif/Sans/Mono and Latin Modern Math. Obtain `SNmono.cls` from the [monograph template supplied by Springer Nature](https://www.overleaf.com/latex/templates/template-for-springer-nature-monographs/jkmjvjrkqrpb). Place it next to `edition/coursebook.tex` or install it in your TeX tree, then run `python edition/build.py` from the repository root. To rebuild the French slides, run `xelatex Diaporama_FR.tex` twice from the `slides` directory. Regenerating the illustrations additionally requires Matplotlib.
