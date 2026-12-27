@@ -2,7 +2,7 @@
 
 Kim Phuc Tran a conçu et enseigné ce cours à l’Université Bretagne Sud en 2017–2018. Il s’adressait à des étudiants de Licence 3, pour un volume de 24 heures de travaux dirigés. La présente édition date de décembre 2026. [Historique](../HISTORY.md)
 
-Kim Phuc Tran a assuré des enseignements à l’UBS de décembre 2017 à août 2018. Ces travaux dirigés s’inscrivent dans un parcours pédagogique commencé en 2009 par des cours de mathématiques pour l’ingénieur et d’automatique au Vietnam. Il a rejoint l’ENSAIT en septembre 2018. [Bilan des enseignements, §1.2.1 (PDF)](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=22)
+Kim Phuc Tran a assuré des enseignements à l’UBS de décembre 2017 à août 2018. Ces travaux dirigés s’inscrivent dans un parcours pédagogique commencé en 2009 par des cours de mathématiques pour l’ingénieur et d’automatique au Vietnam. Il a rejoint l’ENSAIT en septembre 2018. [Bilan des enseignements, §1.2.1 (PDF)](https://hal.science/tel-05637341v1/document#page=23)
 
 Le [diaporama en français](../slides/Diaporama_FR.pdf) accompagne les séances. Les [notes de cours en anglais](../edition/Machine_Learning_UBS.pdf) développent les calculs et contiennent les exercices corrigés. Pour commencer, exécuter le [premier exemple NumPy](../labs/00_python.py) et vérifier à la main l’erreur de prédiction sur le quatrième échantillon.
 

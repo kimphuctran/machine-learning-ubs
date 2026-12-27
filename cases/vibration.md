@@ -1,6 +1,6 @@
 # Industrial case. A vibration alarm that loses a moving spectral line
 
-A vibration alarm detects a repeating component at 32 Hz on a test stand. On a second machine the same type of event passes almost unnoticed. Is the feature absent, or has it moved? The question comes before the choice of classifier. The GIPSA-lab project in Kim Phuc Tran's research record used automatic spectral monitoring and statistical classification for wind-turbine fault detection during 2016–2017. This 2026 exercise poses a related question on synthetic rotating equipment. The speeds, amplitudes and class labels below are chosen for the exercise. [Research record, §1.1.3](https://lilloa.univ-lille.fr/bitstream/handle/20.500.12210/74884/HDR_TRAN_Kim-Phuc.pdf#page=21)
+A vibration alarm detects a repeating component at 32 Hz on a test stand. On a second machine the same type of event passes almost unnoticed. Is the feature absent, or has it moved? The question comes before the choice of classifier. The GIPSA-lab project in Kim Phuc Tran's research record used automatic spectral monitoring and statistical classification for wind-turbine fault detection during 2016–2017. This 2026 exercise poses a related question on synthetic rotating equipment. The speeds, amplitudes and class labels below are chosen for the exercise. [Research record, §1.1.3](https://hal.science/tel-05637341v1/document#page=22)
 
 ## Measurement and hypothesis
 
