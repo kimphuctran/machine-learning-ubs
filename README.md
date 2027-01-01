@@ -96,3 +96,9 @@ The [lecture sources](lectures/), [coursebook build files](edition/), [French sl
 The English coursebook uses Springer Nature’s `SNmono` monograph class v6.00 (11 November 2025), a 170 × 244 mm page and Liberation Serif. Chapter numbers 0–10 match the Python units. The French slides use Beamer at 16:9, with matching serif headings and Liberation Sans body text. Both are author-published teaching materials.
 
 For the coursebook, install Pandoc 3, XeLaTeX (TeX Live), Liberation Serif/Sans/Mono and Latin Modern Math. Obtain `SNmono.cls` from the [monograph template supplied by Springer Nature](https://www.overleaf.com/latex/templates/template-for-springer-nature-monographs/jkmjvjrkqrpb). Place it next to `edition/coursebook.tex` or install it in your TeX tree, then run `python edition/build.py` from the repository root. To rebuild the French slides, run `xelatex Diaporama_FR.tex` twice from the `slides` directory. Regenerating the illustrations additionally requires Matplotlib.
+
+## Project history
+
+The tutorials I taught at UBS in 2017–2018 were part of a broader interest in industrial fault detection that I pursued during 2016–2023. In December 2026, I revised and shared the course materials with a textile inspection project that lets students put those ideas to work.
+
+— Kim Phuc Tran
